@@ -11,7 +11,7 @@
 
   <meta
     name="description"
-    content="DJ Dangerous Raj Desai — Music, videos, releases, streaming and social.">
+    content="DJ Dangerous Raj Desai — Alone on Christmas, music, videos, releases, streaming and social.">
 
   <title>DJ Dangerous Raj Desai | Official Music Hub</title>
 
@@ -2032,8 +2032,28 @@
     .dd-top10-listen{display:flex;align-items:center;justify-content:center;min-height:38px;margin-top:3px;padding:9px 7px;background:#d90025;color:white;border:1px solid rgba(255,255,255,.35);font-size:9px;font-weight:900;letter-spacing:.5px;text-align:center;transition:.2s}
     .dd-top10-listen:hover{background:#ff173b;box-shadow:0 0 18px rgba(255,0,45,.3)}
     .dd-top10-note{max-width:1500px;margin:18px auto 0;font-size:10px;line-height:1.5;color:rgba(255,255,255,.45)}
-    @media(max-width:1050px){.dd-top10-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dd-top10-heading{align-items:flex-start;flex-direction:column}}
-    @media(max-width:650px){.dd-top10-section{padding:54px 15px}.dd-top10-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.dd-top10-art{padding:11px}.dd-top10-rank{width:34px;height:34px;font-size:17px}.dd-top10-art strong{font-size:clamp(13px,3.8vw,18px)}.dd-top10-info{padding:10px}.dd-top10-info h3{font-size:12px}.dd-top10-listen{font-size:8px}.dd-top10-all{width:100%}}
+    /* COMPACT TOP 10 RAIL — sits near the top without overwhelming the hero */
+    .dd-top10-section{padding:26px clamp(14px,3vw,42px) 30px;background:linear-gradient(180deg,rgba(16,5,8,.96),#030303 88%);border-top:1px solid rgba(255,0,45,.8);border-bottom:1px solid rgba(255,0,45,.45)}
+    .dd-top10-heading{align-items:center;margin:0 auto 16px;gap:18px}
+    .dd-top10-heading h2{font-size:clamp(28px,3.5vw,44px);margin:4px 0 5px;line-height:.95}
+    .dd-top10-heading p{font-size:11px;line-height:1.35;max-width:500px}
+    .dd-top10-all{padding:10px 13px;font-size:10px}
+    .dd-top10-grid{display:flex;gap:10px;max-width:1500px;margin:auto;overflow-x:auto;overflow-y:hidden;padding:2px 2px 12px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#ed002c #171717}
+    .dd-top10-card{flex:0 0 clamp(118px,12.3vw,158px);scroll-snap-align:start;border-radius:5px;background:linear-gradient(160deg,#111,#050505);border-color:rgba(255,255,255,.22)}
+    .dd-top10-card:hover{transform:translateY(-3px)}
+    .dd-top10-art{aspect-ratio:1.12/1;padding:9px;gap:5px;background:radial-gradient(circle at 75% 20%,rgba(255,0,45,.48),transparent 36%),linear-gradient(145deg,#191919 0%,#050505 54%,#36000c 100%)}
+    .dd-top10-rank{top:6px;left:6px;width:27px;height:27px;font-size:14px;box-shadow:0 0 12px rgba(255,0,45,.28)}
+    .dd-top10-art-kicker{font-size:6px;letter-spacing:1px}
+    .dd-top10-art strong{font-size:clamp(11px,1vw,14px);line-height:1.03}
+    .dd-top10-art-bottom{font-size:6px;letter-spacing:1px}
+    .dd-top10-info{padding:8px;gap:5px}
+    .dd-top10-meta{font-size:7px;letter-spacing:.7px;min-height:8px}
+    .dd-top10-info h3{font-size:10px;line-height:1.2}
+    .dd-top10-info p{font-size:9px;line-height:1.25}
+    .dd-top10-listen{min-height:29px;padding:6px 4px;font-size:7px;letter-spacing:.2px}
+    .dd-top10-note{margin:8px auto 0;font-size:9px}
+    @media(max-width:700px){.dd-top10-section{padding:20px 12px 22px}.dd-top10-heading{flex-direction:row;align-items:center;gap:10px;margin-bottom:12px}.dd-top10-heading h2{font-size:30px}.dd-top10-heading p{font-size:10px}.dd-top10-all{padding:8px 9px;font-size:8px;white-space:normal;max-width:118px}.dd-top10-card{flex-basis:124px}.dd-top10-art{padding:8px}.dd-top10-rank{width:25px;height:25px;font-size:13px}.dd-top10-info{padding:7px}.dd-top10-info h3{font-size:10px}.dd-top10-listen{font-size:7px}}
+    @media(max-width:390px){.dd-top10-heading{align-items:flex-start;flex-wrap:wrap}.dd-top10-heading>div{flex:1 1 180px}.dd-top10-all{max-width:none}.dd-top10-card{flex-basis:112px}}
 </style>
 </head>
 
@@ -2088,6 +2108,8 @@
 
       <nav class="dd-nav">
 
+        <a href="#home">HOME</a>
+
         <a href="#music">MUSIC</a>
 
         <a href="#top-ten">TOP 10</a>
@@ -2124,8 +2146,8 @@
 
 
       <h1 class="dd-title dd-latest-hero-title">
-        THIS IS THE LAST TIME
-        <span class="outline">YOU LIE TO ME</span>
+        ALONE ON
+        <span class="outline">CHRISTMAS</span>
       </h1>
 
 
@@ -2133,7 +2155,7 @@
 
         <span class="dd-release-dot"></span>
 
-        <strong>NEW RELEASE · THIS IS THE LAST TIME YOU LIE TO ME · OUT NOW</strong>
+        <strong>FEATURED SONG · ALONE ON CHRISTMAS</strong>
 
         <span class="dd-release-line"></span>
 
@@ -2143,15 +2165,15 @@
 
 
       <p class="dd-tagline">
-        <strong>NEW MUSIC. REAL FEELING. TURN IT UP.</strong><br>
-        The newest release from DJ Dangerous Raj Desai
+        <strong>New Christmas Song By DJ Dangerous Raj Desai</strong><br>
+        A new full album releasing on Christmas called <strong>“Dangerous Doomsday”</strong><br>
+        <strong>Happy Holidays! New Full Album releases on Christmas!!</strong>
       </p>
 
 
       <p class="dd-description">
-        Listen now to <strong>This Is The Last Time You Lie To Me</strong>.
-        Share the new release, bring it into your rotation, and explore the
-        full catalog of music, videos and club mixes.
+        Listen to <strong>Alone on Christmas</strong>.
+        Share the song and explore the full catalog of music, videos and club mixes.
       </p>
 
 
@@ -2162,12 +2184,12 @@
              from its Music Everywhere section. -->
 
         <a
-          href="https://djdangerous.bandcamp.com/track/this-is-the-last-time-you-lie-to-me"
+          href="https://www.youtube.com/watch?v=kY_IM58E-tQ"
           target="_blank"
           rel="noopener"
           class="dd-button dd-button-primary">
 
-          ▶ &nbsp; LISTEN TO THE NEW SINGLE
+          ▶ &nbsp; WATCH ALONE ON CHRISTMAS ON YOUTUBE
 
         </a>
 
@@ -2272,102 +2294,6 @@
 
 
 
-  <!-- =======================================================
-       CLUB MIXES — COMIC BOOK TEAR-OUT
-       ======================================================= -->
-  <!-- =======================================================
-       CLUB MIXES — COMIC BOOK TEAR-OUT / 3 MIXES
-       ======================================================= -->
-  <section class="dd-club-tearout" id="club-mixes">
-    <div class="dd-club-inner">
-      <div class="dd-club-kicker">SOUND ON · CLUB EDITION</div>
-      <div class="dd-club-head">
-        <h2 class="dd-club-title">CLUB<br><span>MIXES</span></h2>
-        <div class="dd-club-stamp">DJ<br>DANGEROUS<br>AFTER DARK<br>★</div>
-      </div>
-      <div class="dd-club-intro">
-        <i></i><strong>THREE ARCHIVE MIXES</strong>
-        <span>House Music Mix · </span><i></i>
-      </div>
-      <div class="dd-club-grid">
-
-        <article class="dd-mix-card">
-          <div class="dd-mix-number"><strong>01</strong><span>JUNE / 2012</span></div>
-          
-          <h3><br>Club Mix #3</h3>
-          <p>House club mix · DJ Dangerous Raj Desai</p>
-          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdancemusic2018%2Fjune-2012-club-mix-3-house-dj-dangerous-raj-desai&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
-          <div class="dd-mix-bottom">
-            <span class="dd-mix-era">ARCHIVE CUT</span>
-            <a class="dd-mix-link" href="https://soundcloud.com/dancemusic2018/june-2012-club-mix-3-house-dj-dangerous-raj-desai" target="_blank" rel="noopener">OPEN MIX ↗</a>
-          </div>
-        </article>
-        <article class="dd-mix-card">
-          <div class="dd-mix-number"><strong>02</strong><span>JUNE / 2012</span></div>
-         
-          <h3><br>Club Mix #2</h3>
-          <p>House Music Mix  · DJ Dangerous Raj Desai</p>
-          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdancemusic2018%2Fhouse-music-2012-clubmix2-june-2012-dj-dangerous-raj-desai&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
-          <div class="dd-mix-bottom">
-            <span class="dd-mix-era">ARCHIVE CUT</span>
-            <a class="dd-mix-link" href="https://soundcloud.com/dancemusic2018/house-music-2012-clubmix2-june-2012-dj-dangerous-raj-desai" target="_blank" rel="noopener">OPEN MIX ↗</a>
-          </div>
-        </article>
-        <article class="dd-mix-card">
-          <div class="dd-mix-number"><strong>03</strong><span>2012 / HITS</span></div>
-        
-          <h3>Club Mix #1 <br></h3>
-          <p>DJ Dangerous house mix · New Hits archive</p>
-          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdjdangerousmusic%2Fhouse-music-2012-new-hits&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
-          <div class="dd-mix-bottom">
-            <span class="dd-mix-era">ARCHIVE CUT</span>
-            <a class="dd-mix-link" href="https://soundcloud.com/djdangerousmusic/house-music-2012-new-hits" target="_blank" rel="noopener">OPEN MIX ↗</a>
-          </div>
-        </article>
-        <article class="dd-mix-card">
-          <div class="dd-mix-number"><strong>04</strong><span>CLUB / MIX 9</span></div>
-          <h3>Club Mix #4</h3>
-          <p>House club mix · DJ Dangerous archive</p>
-          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fhousemusic2013%2Fclubmix9&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
-          <div class="dd-mix-bottom">
-            <span class="dd-mix-era">ARCHIVE CUT</span>
-            <a class="dd-mix-link" href="https://soundcloud.com/housemusic2013/clubmix9" target="_blank" rel="noopener">OPEN MIX ↗</a>
-          </div>
-        </article>
-        <article class="dd-mix-card">
-          <div class="dd-mix-number"><strong>05</strong><span>CLUB / MIX 8</span></div>
-          <h3>Club Mix #5</h3>
-          <p>House club mix · DJ Dangerous archive</p>
-          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fhousemusic2013%2Fclubmix8&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
-          <div class="dd-mix-bottom">
-            <span class="dd-mix-era">ARCHIVE CUT</span>
-            <a class="dd-mix-link" href="https://soundcloud.com/housemusic2013/clubmix8" target="_blank" rel="noopener">OPEN MIX ↗</a>
-          </div>
-        </article>
-        <article class="dd-mix-card">
-          <div class="dd-mix-number"><strong>06</strong><span>HOUSE MUSIC</span></div>
-          <h3>Club Mix #6</h3>
-          <p>House music mix · DJ Dangerous archive</p>
-          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
-            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdjdangerousmusic%2Fhousemusic2013&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
-          <div class="dd-mix-bottom">
-            <span class="dd-mix-era">ARCHIVE CUT</span>
-            <a class="dd-mix-link" href="https://soundcloud.com/djdangerousmusic/housemusic2013" target="_blank" rel="noopener">OPEN MIX ↗</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-
-
-
   <!-- TOP 10 BANDCAMP RELEASES -->
   <section id="top-ten" class="dd-top10-section" aria-labelledby="dd-top10-title">
     <div class="dd-top10-heading">
@@ -2466,7 +2392,7 @@
         </div>
       </article>
     </div>
-    <p class="dd-top10-note">Release dates and catalog order are based on the artist's Bandcamp listings; this is a featured release list, not a live popularity chart. Official Bandcamp pages display the original cover artwork.</p>
+    <p class="dd-top10-note">A curated Top 10-style showcase, not a live popularity ranking. Open each official Bandcamp link to view the release page and its original artwork.</p>
   </section>
 
   <!-- =======================================================
@@ -2477,38 +2403,45 @@
     class="dd-section dd-music-section"
     id="music">
 
-    <!-- LATEST RELEASE — OCTOBER 2026 -->
+    <!-- FEATURED SONG -->
     <div class="dd-section-title dd-latest-release-heading">
-      <span class="dd-section-label">LATEST RELEASE · OCTOBER 2026</span>
-      <h2>THIS IS THE LAST TIME <span>YOU LIE TO ME</span></h2>
+      <span class="dd-section-label">FEATURED SONG</span>
+      <h2>ALONE ON <span>CHRISTMAS</span></h2>
     </div>
 
     <div class="dd-release-card dd-new-release-card dd-latest-release-card">
       <div class="dd-release-art">
         <div class="dd-release-art-inner">
-          <span>This Is The Last Time<br><strong>You Lie To Me</strong></span>
+          <span>Alone on<br><strong>Christmas</strong></span>
         </div>
       </div>
       <div class="dd-release-info">
-        <small>DJ DANGEROUS RAJ DESAI · NEW SINGLE · 2026</small>
-        <h3>This Is The Last Time<br>You Lie To Me</h3>
-        <p>The newest release from DJ Dangerous Raj Desai. Listen, share it with your people, and bring it into your next listening session or DJ set.</p>
+        <small>DJ DANGEROUS RAJ DESAI · FEATURED SONG</small>
+        <h3>Alone on Christmas</h3>
+        <p>Listen to “Alone on Christmas” on YouTube, share it with your friends, and follow DJ Dangerous Raj Desai across social media.</p>
         <div class="dd-buttons">
-          <a href="https://djdangerous.bandcamp.com/track/this-is-the-last-time-you-lie-to-me" target="_blank" rel="noopener" class="dd-button dd-button-primary">▶ &nbsp; LISTEN TO THE NEW SINGLE</a>
+          <a href="https://www.youtube.com/watch?v=kY_IM58E-tQ" target="_blank" rel="noopener" class="dd-button dd-button-primary">▶ &nbsp; WATCH ON YOUTUBE</a>
           <a href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener" class="dd-button dd-button-secondary">EXPLORE ALL RELEASES ↗</a>
         </div>
-        <div class="dd-callme-links" aria-label="This Is The Last Time You Lie To Me links">
+        <div class="dd-callme-links" aria-label="Alone on Christmas social and music links">
           <span class="dd-callme-links-label">LISTEN · SHARE · SUPPORT</span>
+          <div class="dd-holiday-social-spotlight" aria-label="Share the new Christmas song on social media">
+            <span class="dd-holiday-social-kicker">✦ THE CHRISTMAS SONG IS HERE ✦</span>
+            <div class="dd-holiday-social-actions">
+              <a class="dd-holiday-social-tiktok" href="https://www.tiktok.com/@djdangerous.music/video/7721358267028475166" target="_blank" rel="noopener">▶ WATCH &amp; SHARE ON TIKTOK ↗</a>
+              <a class="dd-holiday-social-x" href="https://x.com/djdang3rousrajd/status/2134614235426775042" target="_blank" rel="noopener">𝕏 SHARE ON X / TWITTER ↗</a>
+            </div>
+          </div>
           <div class="dd-callme-links-grid">
-            <a href="https://djdangerous.bandcamp.com/track/this-is-the-last-time-you-lie-to-me" target="_blank" rel="noopener">BANDCAMP TRACK ↗</a>
+            <a href="https://www.youtube.com/watch?v=kY_IM58E-tQ" target="_blank" rel="noopener">ALONE ON CHRISTMAS · YOUTUBE ↗</a>
             <a href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">FULL BANDCAMP CATALOG ↗</a>
             <a href="https://open.spotify.com/artist/5iGBqpEQ1pG4uHHOvh7j2y" target="_blank" rel="noopener">SPOTIFY ARTIST ↗</a>
             <a href="https://music.apple.com/us/artist/dj-dangerous-raj-desai/477691086" target="_blank" rel="noopener">APPLE MUSIC ARTIST ↗</a>
             <a href="https://soundcloud.com/djdangerousmusic" target="_blank" rel="noopener">SOUNDCLOUD ↗</a>
             <a href="https://www.youtube.com/djdangerousmusic" target="_blank" rel="noopener">YOUTUBE ↗</a>
             <a href="https://www.instagram.com/djdangerousrajdesai/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
-            <a href="https://www.tiktok.com/@djdangerousmusic" target="_blank" rel="noopener">TIKTOK ↗</a>
-            <a href="https://twitter.com/djdang3rousrajd" target="_blank" rel="noopener">TWITTER ↗</a>
+            <a href="https://www.tiktok.com/@djdangerous.music" target="_blank" rel="noopener">TIKTOK ↗</a>
+            <a href="https://x.com/djdang3rousrajd/status/2134614235426775042" target="_blank" rel="noopener">TWITTER ↗</a>
             <a href="https://www.facebook.com/djdangerousrajdesai" target="_blank" rel="noopener">FACEBOOK ↗</a>
           </div>
         </div>
@@ -2766,6 +2699,104 @@
 
 
   <!-- =======================================================
+       CLUB MIXES — COMIC BOOK TEAR-OUT
+       ======================================================= -->
+  <!-- =======================================================
+       CLUB MIXES — COMIC BOOK TEAR-OUT / 3 MIXES
+       ======================================================= -->
+  <section class="dd-club-tearout" id="club-mixes">
+    <div class="dd-club-inner">
+      <div class="dd-club-kicker">SOUND ON · CLUB EDITION</div>
+      <div class="dd-club-head">
+        <h2 class="dd-club-title">CLUB<br><span>MIXES</span></h2>
+        <div class="dd-club-stamp">DJ<br>DANGEROUS<br>AFTER DARK<br>★</div>
+      </div>
+      <div class="dd-club-intro">
+        <i></i><strong>SIX ARCHIVE MIXES</strong>
+        <span>House Music Mix · </span><i></i>
+      </div>
+      <div class="dd-club-grid">
+
+        <article class="dd-mix-card">
+          <div class="dd-mix-number"><strong>01</strong><span>JUNE / 2012</span></div>
+          
+          <h3><br>Club Mix #3</h3>
+          <p>House club mix · DJ Dangerous Raj Desai</p>
+          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdancemusic2018%2Fjune-2012-club-mix-3-house-dj-dangerous-raj-desai&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+          <div class="dd-mix-bottom">
+            <span class="dd-mix-era">ARCHIVE CUT</span>
+            <a class="dd-mix-link" href="https://soundcloud.com/dancemusic2018/june-2012-club-mix-3-house-dj-dangerous-raj-desai" target="_blank" rel="noopener">OPEN MIX ↗</a>
+          </div>
+        </article>
+        <article class="dd-mix-card">
+          <div class="dd-mix-number"><strong>02</strong><span>JUNE / 2012</span></div>
+         
+          <h3><br>Club Mix #2</h3>
+          <p>House Music Mix  · DJ Dangerous Raj Desai</p>
+          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdancemusic2018%2Fhouse-music-2012-clubmix2-june-2012-dj-dangerous-raj-desai&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+          <div class="dd-mix-bottom">
+            <span class="dd-mix-era">ARCHIVE CUT</span>
+            <a class="dd-mix-link" href="https://soundcloud.com/dancemusic2018/house-music-2012-clubmix2-june-2012-dj-dangerous-raj-desai" target="_blank" rel="noopener">OPEN MIX ↗</a>
+          </div>
+        </article>
+        <article class="dd-mix-card">
+          <div class="dd-mix-number"><strong>03</strong><span>2012 / HITS</span></div>
+        
+          <h3>Club Mix #1 <br></h3>
+          <p>DJ Dangerous house mix · New Hits archive</p>
+          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdjdangerousmusic%2Fhouse-music-2012-new-hits&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+          <div class="dd-mix-bottom">
+            <span class="dd-mix-era">ARCHIVE CUT</span>
+            <a class="dd-mix-link" href="https://soundcloud.com/djdangerousmusic/house-music-2012-new-hits" target="_blank" rel="noopener">OPEN MIX ↗</a>
+          </div>
+        </article>
+        <article class="dd-mix-card">
+          <div class="dd-mix-number"><strong>04</strong><span>CLUB / MIX 9</span></div>
+          <h3>Club Mix #4</h3>
+          <p>House club mix · DJ Dangerous archive</p>
+          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fhousemusic2013%2Fclubmix9&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+          <div class="dd-mix-bottom">
+            <span class="dd-mix-era">ARCHIVE CUT</span>
+            <a class="dd-mix-link" href="https://soundcloud.com/housemusic2013/clubmix9" target="_blank" rel="noopener">OPEN MIX ↗</a>
+          </div>
+        </article>
+        <article class="dd-mix-card">
+          <div class="dd-mix-number"><strong>05</strong><span>CLUB / MIX 8</span></div>
+          <h3>Club Mix #5</h3>
+          <p>House club mix · DJ Dangerous archive</p>
+          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fhousemusic2013%2Fclubmix8&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+          <div class="dd-mix-bottom">
+            <span class="dd-mix-era">ARCHIVE CUT</span>
+            <a class="dd-mix-link" href="https://soundcloud.com/housemusic2013/clubmix8" target="_blank" rel="noopener">OPEN MIX ↗</a>
+          </div>
+        </article>
+        <article class="dd-mix-card">
+          <div class="dd-mix-number"><strong>06</strong><span>HOUSE MUSIC</span></div>
+          <h3>Club Mix #6</h3>
+          <p>House music mix · DJ Dangerous archive</p>
+          <iframe class="dd-mix-player" scrolling="no" frameborder="no" allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdjdangerousmusic%2Fhousemusic2013&color=%23ff1744&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+          <div class="dd-mix-bottom">
+            <span class="dd-mix-era">ARCHIVE CUT</span>
+            <a class="dd-mix-link" href="https://soundcloud.com/djdangerousmusic/housemusic2013" target="_blank" rel="noopener">OPEN MIX ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <!-- =======================================================
        SOCIAL / STORES
        ======================================================= -->
 
@@ -2902,10 +2933,10 @@
 <!-- SOCIAL MEDIA BAR -->
 <div class="dd-social-bar" aria-label="DJ Dangerous social media">
   <a href="https://www.instagram.com/djdangerousrajdesai/" target="_blank" rel="noopener" aria-label="Instagram">INSTAGRAM</a>
-  <a href="https://www.tiktok.com/@djdangerousmusic" target="_blank" rel="noopener" aria-label="TikTok">TIKTOK</a>
+  <a href="https://www.tiktok.com/@djdangerous.music" target="_blank" rel="noopener" aria-label="TikTok">TIKTOK</a>
   <a href="https://soundcloud.com/djdangerousmusic" target="_blank" rel="noopener" aria-label="SoundCloud">SOUNDCLOUD</a>
   <a href="https://www.youtube.com/djdangerousmusic" target="_blank" rel="noopener" aria-label="YouTube">YOUTUBE</a>
-  <a href="https://twitter.com/djdang3rousrajd" target="_blank" rel="noopener" aria-label="Twitter">TWITTER</a>
+  <a href="https://x.com/djdang3rousrajd/status/2134614235426775042" target="_blank" rel="noopener" aria-label="Twitter">TWITTER</a>
   <a href="https://www.facebook.com/djdangerousrajdesai" target="_blank" rel="noopener" aria-label="Facebook">FACEBOOK</a>
 </div>
 
@@ -2966,6 +2997,21 @@
 </style>
 
 <div aria-hidden="true" style="height:82px;"></div>
+
+<style id="dd-screenshot-layout-refinements">
+  /* Screenshot-inspired finishing: tight, cinematic release grid and section rhythm. */
+  .dd-top10-section { padding-top: 38px; padding-bottom: 42px; }
+  .dd-top10-heading { margin-bottom: 22px; align-items: center; }
+  .dd-top10-heading h2 { margin-bottom: 6px; }
+  .dd-top10-card { border-color: rgba(255, 0, 45, .8); border-radius: 5px; }
+  .dd-top10-art { border-bottom: 1px solid rgba(255,255,255,.12); }
+  .dd-top10-rank { border-radius: 3px; }
+  .dd-club-tearout { margin-top: 0; }
+  .dd-club-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (min-width: 1000px) { .dd-club-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .dd-top10-section { padding: 36px 14px; } .dd-top10-heading { gap: 14px; } }
+</style>
+
 </body>
 
 </html>
@@ -3174,6 +3220,31 @@
       .dd-callme-story::before{font-size:44px;top:20px;right:-35px;}
       .dd-callme-story p{font-size:14px;line-height:1.65;}
     }
+
+
+    /* Featured Christmas-song social links */
+    .dd-holiday-social-spotlight{
+      margin:0 0 20px;
+      padding:17px;
+      border:1px solid rgba(255,205,92,.62);
+      background:linear-gradient(110deg,rgba(116,0,0,.48),rgba(14,65,37,.42));
+      box-shadow:0 0 24px rgba(197,20,20,.16),inset 0 0 20px rgba(255,210,120,.045);
+    }
+    .dd-holiday-social-kicker{
+      display:block;margin-bottom:12px;color:#f4d58b;font-size:10px;
+      font-weight:900;letter-spacing:2px;text-align:center;
+    }
+    .dd-holiday-social-actions{display:flex;flex-wrap:wrap;gap:10px;}
+    .dd-holiday-social-actions a{
+      display:flex;flex:1 1 220px;min-height:46px;align-items:center;justify-content:center;
+      padding:12px 15px;border:1px solid rgba(255,255,255,.45);
+      color:#fff;text-align:center;font-size:11px;font-weight:900;letter-spacing:1px;
+      text-decoration:none;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+    }
+    .dd-holiday-social-actions a:hover{transform:translateY(-3px);filter:brightness(1.18);box-shadow:0 7px 22px rgba(0,0,0,.32);}
+    .dd-holiday-social-tiktok{background:linear-gradient(110deg,#111,#7b1028 58%,#087e80);}
+    .dd-holiday-social-x{background:linear-gradient(110deg,#080808,#292929);}
+    @media(max-width:600px){.dd-holiday-social-actions a{flex-basis:100%;}}
 
     /* CALL ME BABY — streaming / artist links */
     .dd-callme-links{

@@ -619,6 +619,35 @@ footer p { color: #b9c6d8; font-size: 13px; }
 
   section { padding: 50px 17px; }
 }
+
+/* HOLIDAY VIDEO STORE UPDATE */
+.hero { position:relative; isolation:isolate; overflow:hidden;
+  background:#101b2c url("https://img.youtube.com/vi/y5HjEBPSDIE/maxresdefault.jpg") center/cover no-repeat; color:#fff; }
+.hero-video-bg { position:absolute; inset:0; z-index:-2; overflow:hidden; pointer-events:none;
+  background:url("https://img.youtube.com/vi/y5HjEBPSDIE/maxresdefault.jpg") center/cover no-repeat; }
+.hero-video-bg::after { content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,rgba(5,15,31,.88),rgba(5,15,31,.58) 55%,rgba(5,15,31,.42)); }
+.hero-video-bg iframe { position:absolute; top:50%; left:50%; width:max(100vw,177.78vh); height:max(56.25vw,100vh);
+  transform:translate(-50%,-50%); border:0; opacity:.76; }
+.hero-inner { position:relative; z-index:1; }
+.hero .eyebrow { color:#ffd27a; }
+.hero h1,.hero p { color:#fff; }
+.hero h1 span { color:#ffd27a; }
+.hero p { color:#f1f5fa; }
+.hero-art { background:linear-gradient(145deg,rgba(9,20,37,.48),rgba(8,16,29,.82)),
+  url("https://img.youtube.com/vi/y5HjEBPSDIE/maxresdefault.jpg") center/cover;
+  color:#fff; border:1px solid rgba(255,255,255,.32); box-shadow:0 22px 65px rgba(0,0,0,.35); }
+.hero-art strong { text-shadow:0 4px 22px rgba(0,0,0,.55); }
+.song-art { background:linear-gradient(0deg,rgba(7,17,33,.78),rgba(7,17,33,.12)),
+  url("https://img.youtube.com/vi/y5HjEBPSDIE/maxresdefault.jpg") center/cover;
+  color:#fff; text-shadow:0 3px 18px rgba(0,0,0,.65); }
+.product-art { background:linear-gradient(0deg,rgba(7,17,33,.84),rgba(7,17,33,.20)),
+  url("https://img.youtube.com/vi/y5HjEBPSDIE/hqdefault.jpg") center/cover;
+  color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+.product-art small,.product-art strong { position:relative; z-index:1; }
+.top-strip { background:linear-gradient(90deg,#145b3c,#20764b,#145b3c); }
+@media(max-width:700px) { .hero-video-bg iframe { display:none; } .hero { background-position:center; } }
+@media(prefers-reduced-motion:reduce) { .hero-video-bg iframe { display:none; } }
 </style>
 </head>
 
@@ -630,7 +659,7 @@ footer p { color: #b9c6d8; font-size: 13px; }
 
 <header>
   <nav class="nav">
-    <a href="#home" class="logo">DJ <span>DANGEROUS</span></a>
+    <a href="#home" class="logo">djdangerous.com <span>Happy Holidays!</span></a>
 
     <div class="nav-links">
       <a href="#home">HOME</a>
@@ -648,10 +677,17 @@ footer p { color: #b9c6d8; font-size: 13px; }
 <!-- HOME -->
 
 <section class="hero" id="home">
+  <div class="hero-video-bg" aria-hidden="true">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/y5HjEBPSDIE?autoplay=1&mute=1&controls=0&loop=1&playlist=y5HjEBPSDIE&playsinline=1&modestbranding=1&rel=0"
+      title="Alone On Christmas background video"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      tabindex="-1"></iframe>
+  </div>
   <div class="hero-inner">
     <div>
       <div class="eyebrow">OFFICIAL DJ DANGEROUS MUSIC STORE</div>
-      <h1>djdangerous.com<br><span>RAJ DESAI</span></h1>
+      <h1>DJ DANGEROUS<br><span>RAJ DESAI</span></h1>
       <p>
         Discover the music, albums, singles and club sounds of DJ Dangerous Raj Desai.
         Shop the official Bandcamp catalog and watch the latest videos.
@@ -665,8 +701,8 @@ footer p { color: #b9c6d8; font-size: 13px; }
 
     <div class="hero-art">
       <div class="art-small">DJ DANGEROUS RAJ DESAI</div>
-      <strong>THE<br>MUSIC<br>STORE</strong>
-      <div class="art-bottom">HOUSE · ELECTRONIC · CLUB</div>
+      <strong>Alone<br>On<br>Christmas</strong>
+      <div class="art-bottom">Singles · Full Albums · New Years Mixes</div>
     </div>
   </div>
 </section>

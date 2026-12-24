@@ -1,13 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1769d2">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#1769d2" name="theme-color"/>
 <title>DJ Dangerous Raj Desai | Official Music Store</title>
-<meta name="description" content="Shop music, albums and singles by DJ Dangerous Raj Desai. Listen to Alone On Christmas and watch official music videos.">
-
+<meta content="Shop music, albums and singles by DJ Dangerous Raj Desai. Listen to Alone On Christmas and watch official music videos." name="description"/>
 <style>
 :root {
   --blue: #1769d2;
@@ -136,6 +134,28 @@ header {
   font-size: 17px;
   line-height: 1.7;
   max-width: 570px;
+}
+
+.hero-buy {
+  margin: 22px 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.hero-buy .price {
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -.7px;
+}
+.hero-buy .price small {
+  display: block;
+  margin-top: 3px;
+  color: #536176;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
 }
 
 .hero-buttons {
@@ -470,6 +490,92 @@ section { padding: 75px 22px; }
   object-fit: cover;
 }
 
+
+/* AMAZON-INSPIRED FEATURED ALBUM BUY PANEL */
+.album-buy-panel {
+  width: min(100%, 410px);
+  margin: 10px auto;
+  padding: 24px 25px 20px;
+  color: #172033;
+  text-align: left;
+  background: rgba(255,255,255,.96);
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.3);
+  backdrop-filter: blur(5px);
+}
+.album-buy-kicker {
+  color: #176b45;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+.album-buy-panel h2 {
+  margin: 9px 0 7px;
+  color: #172033;
+  font-size: clamp(28px, 4vw, 43px);
+  line-height: .98;
+  letter-spacing: -1.5px;
+}
+.album-buy-panel p {
+  margin: 0 0 18px;
+  color: #526176;
+  font-size: 14px;
+  font-weight: 700;
+}
+.album-buy-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #e1e7ef;
+}
+.album-buy-price {
+  color: #172033;
+  font-size: 25px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.album-buy-price small {
+  display: block;
+  margin-top: 2px;
+  color: #68778b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+.album-buy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 7px;
+  color: #fff;
+  background: #176b45;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 #0d432c;
+  transition: transform .2s, background .2s;
+}
+.album-buy-button:hover { transform: translateY(-2px); background: #0d432c; }
+@media(max-width:600px) {
+  .album-buy-panel { padding: 19px; }
+  .album-buy-bottom { align-items: stretch; flex-direction: column; }
+  .album-buy-button { width: 100%; }
+}
+
+/* OFFICIAL ALONE ON CHRISTMAS YOUTUBE ARTWORK */
+.hero-art, .song-art { position: relative; overflow: hidden; isolation: isolate; }
+.youtube-art-image { position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: -1; }
+.hero-art::before, .song-art::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(5,15,31,.38), rgba(5,15,31,.78)); }
+.hero-art > :not(.youtube-art-image), .song-art > :not(.youtube-art-image) { position: relative; z-index: 1; }
+.video-thumb img { display: block; }
+
 .play-icon {
   position: relative;
   z-index: 2;
@@ -634,8 +740,7 @@ footer p { color: #b9c6d8; font-size: 13px; }
 .hero h1,.hero p { color:#fff; }
 .hero h1 span { color:#ffd27a; }
 .hero p { color:#f1f5fa; }
-.hero-art { background:linear-gradient(145deg,rgba(9,20,37,.48),rgba(8,16,29,.82)),
-  url("https://img.youtube.com/vi/y5HjEBPSDIE/maxresdefault.jpg") center/cover;
+.hero-art { background:linear-gradient(145deg,#1769d2 0%,#123c70 52%,#101b2c 100%);
   color:#fff; border:1px solid rgba(255,255,255,.32); box-shadow:0 22px 65px rgba(0,0,0,.35); }
 .hero-art strong { text-shadow:0 4px 22px rgba(0,0,0,.55); }
 .song-art { background:linear-gradient(0deg,rgba(7,17,33,.78),rgba(7,17,33,.12)),
@@ -648,340 +753,396 @@ footer p { color: #b9c6d8; font-size: 13px; }
 .top-strip { background:linear-gradient(90deg,#145b3c,#20764b,#145b3c); }
 @media(max-width:700px) { .hero-video-bg iframe { display:none; } .hero { background-position:center; } }
 @media(prefers-reduced-motion:reduce) { .hero-video-bg iframe { display:none; } }
+
+/* AMAZON-INSPIRED GREEN STREAMING PLATFORM MENU */
+.song-menu { background:#145b3c; color:#fff; position:relative; z-index:90; box-shadow:0 3px 9px rgba(0,0,0,.16); }
+.song-menu-inner { max-width:1400px; margin:auto; min-height:46px; padding:0 24px; display:flex; align-items:center; gap:22px; }
+.song-menu-label { font-size:11px; font-weight:900; letter-spacing:1.4px; white-space:nowrap; color:#ffe1a0; }
+.song-menu-details { position:relative; }
+.song-menu-details summary { list-style:none; cursor:pointer; padding:14px 16px; font-size:12px; font-weight:900; letter-spacing:.45px; user-select:none; }
+.song-menu-details summary::-webkit-details-marker { display:none; }
+.song-menu-details summary:hover,.song-menu-details[open] summary { background:#0d432c; }
+.song-menu-panel { position:absolute; left:0; top:100%; width:min(1120px, calc(100vw - 32px)); max-height:min(72vh,680px); overflow:auto; background:#fff; color:#172033; border:1px solid #dce4ef; border-top:4px solid #f4b942; border-radius:0 0 10px 10px; box-shadow:0 16px 35px rgba(0,0,0,.24); padding:18px; }
+.song-menu-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:2px 2px 14px; margin-bottom:12px; border-bottom:1px solid #e3e9ef; font-size:13px; }
+.song-menu-panel-heading a { color:#176b45; font-size:11px; font-weight:900; }
+.song-menu-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px 12px; }
+.song-menu-grid a { display:flex; align-items:center; min-width:0; min-height:42px; padding:10px 12px; border:1px solid #e1e8e2; border-radius:7px; background:#fbfdfb; color:#263449; font-size:13px; line-height:1.3; font-weight:800; }
+.song-menu-grid a:hover { background:#edf7f0; color:#145b3c; border-color:#a9cfb6; text-decoration:underline; }
+.song-menu-grid a::after { content:'↗'; margin-left:auto; padding-left:8px; color:#16804e; font-size:11px; }
+.song-menu-top50 a { gap:8px; }
+.song-menu-number { flex:0 0 22px; color:#176b45; font-size:11px; font-weight:900; font-variant-numeric:tabular-nums; }
+.song-menu-details + .song-menu-details .song-menu-panel { left:0; }
+.song-menu-details[open] { background:#0d432c; }
+@media(max-width:900px) { .song-menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:600px) { .song-menu-inner { padding:0 12px; gap:10px; flex-wrap:wrap; } .song-menu-label { font-size:10px; } .song-menu-details summary { padding:14px 8px; font-size:11px; } .song-menu-panel { left:-8px; width:calc(100vw - 24px); padding:12px; } .song-menu-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; } .song-menu-grid a { font-size:11px; padding:8px; } .song-menu-panel-heading { align-items:flex-start; flex-direction:column; } }
+
+
+/* HOLIDAY 50-RELEASE BANDCAMP STOREFRONT */
+.store .section-heading h2 { color:#173b2b; }
+.store .section-heading p { max-width:850px; }
+.product { border-color:#d8e5d9; }
+.product-art { position:relative; background-image:linear-gradient(145deg,rgba(11,69,45,.94),rgba(24,105,73,.82),rgba(160,39,48,.78)),url("https://img.youtube.com/vi/y5HjEBPSDIE/hqdefault.jpg"); background-size:cover; background-position:center; }
+.product:nth-child(3n+2) .product-art { background-image:linear-gradient(145deg,rgba(120,28,42,.93),rgba(164,55,61,.82),rgba(222,166,79,.72)),url("https://img.youtube.com/vi/y5HjEBPSDIE/hqdefault.jpg"); }
+.product:nth-child(3n) .product-art { background-image:linear-gradient(145deg,rgba(12,75,56,.94),rgba(26,113,79,.82),rgba(201,157,73,.72)),url("https://img.youtube.com/vi/y5HjEBPSDIE/hqdefault.jpg"); }
+.product-info small { color:#176b45; }
+.product-info h3 { min-height:58px; }
+.product-info .btn-gold { background:#f4bd59; color:#172033; }
+@media(max-width:950px) { .products { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:650px) { .products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .product-info { padding:12px; } .product-info h3 { font-size:14px; min-height:68px; } .product-art { min-height:150px; padding:12px; } .product-art strong { font-size:18px; } }
+@media(max-width:420px) { .products { grid-template-columns:1fr; } }
+
+
+/* CUSTOMER EXPERIENCE ENHANCEMENTS — holiday storefront */
+:focus-visible { outline: 3px solid #f4bd59; outline-offset: 3px; }
+.store-toolbar { display:grid; grid-template-columns:minmax(230px, .9fr) minmax(0, 1.6fr); align-items:end; gap:18px; padding:18px; margin:24px 0 12px; background:#fff; border:1px solid #d8e5d9; border-radius:14px; box-shadow:0 6px 20px rgba(20,65,43,.06); }
+.catalog-search { display:block; min-width:0; }
+.catalog-search > span { display:block; margin:0 0 8px; color:#173b2b; font-size:12px; font-weight:900; letter-spacing:.7px; }
+.catalog-search-row { display:flex; gap:8px; }
+.catalog-search .search { width:100%; min-width:0; }
+.clear-search { border:1px solid #cbd7e6; border-radius:8px; padding:0 14px; background:#f8faf8; color:#345344; font-weight:800; }
+.clear-search:hover { background:#edf7f0; }
+.catalog-controls { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:12px; }
+.catalog-filters { display:flex; flex-wrap:wrap; gap:6px; }
+.catalog-filter { border:1px solid #cbd9ce; border-radius:999px; padding:9px 12px; background:#fff; color:#315442; font-size:12px; font-weight:800; }
+.catalog-filter:hover { border-color:#176b45; background:#f1f8f2; }
+.catalog-filter.active { border-color:#145b3c; background:#145b3c; color:#fff; }
+.catalog-sort { display:flex; align-items:center; gap:7px; color:#526176; font-size:12px; font-weight:800; white-space:nowrap; }
+.catalog-sort select { max-width:160px; border:1px solid #cbd7e6; border-radius:7px; padding:10px 9px; color:#172033; background:#fff; font:inherit; }
+.catalog-controls > .btn { white-space:nowrap; }
+.catalog-status { margin:0 0 18px; color:#4c6656; font-size:13px; font-weight:700; }
+.catalog-empty { padding:35px 20px; margin:12px 0 24px; border:1px dashed #a9c8b2; border-radius:12px; background:#f8fcf8; text-align:center; }
+.catalog-empty strong { color:#173b2b; font-size:20px; }
+.catalog-empty p { color:#66758a; }
+.product { display:flex; flex-direction:column; }
+.product-info { display:flex; flex:1; flex-direction:column; }
+.product-info .product-actions { display:grid; grid-template-columns:1fr; gap:8px; margin-top:auto; padding-top:10px; }
+.product-info .btn { margin-top:0; }
+.save-release { width:100%; border:1px solid #cbd9ce; border-radius:7px; padding:10px 12px; background:#fff; color:#315442; font-size:12px; font-weight:900; }
+.save-release:hover,.save-release[aria-pressed="true"] { border-color:#b83b45; background:#fff5f4; color:#a52d38; }
+.product-format { display:inline-flex; align-self:flex-start; margin:0 0 5px; padding:4px 8px; border-radius:999px; background:#edf7f0; color:#176b45; font-size:9px; font-weight:900; letter-spacing:.7px; }
+.product-format.album { background:#fff3d8; color:#875b08; }
+.back-to-top { position:fixed; right:20px; bottom:20px; z-index:80; display:inline-flex; align-items:center; gap:7px; padding:12px 15px; border:1px solid rgba(255,255,255,.25); border-radius:999px; background:#145b3c; color:#fff; box-shadow:0 6px 20px rgba(0,0,0,.22); font-size:12px; font-weight:900; }
+.back-to-top:hover { background:#0d432c; transform:translateY(-2px); }
+@media(max-width:900px) { .store-toolbar { grid-template-columns:1fr; } .catalog-controls { justify-content:flex-start; } }
+@media(max-width:600px) { .store-toolbar { padding:13px; } .catalog-controls { align-items:stretch; flex-direction:column; } .catalog-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .catalog-filter { padding:10px 8px; } .catalog-sort { justify-content:space-between; } .catalog-sort select { flex:1; max-width:none; } .catalog-controls > .btn { width:100%; } .back-to-top { right:12px; bottom:12px; padding:11px 13px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+
 </style>
 </head>
-
 <body>
-
 <div class="top-strip">
   ✨ HAPPY HOLIDAYS — Welcome to the DJ Dangerous Raj Desai Holiday Store!!  THE MUSIC OF DJ DANGEROUS RAJ DESAI!!! JUST IN TIME FOR THE HOLIDAYS ✨
 </div>
-
 <header>
-  <nav class="nav">
-    <a href="#home" class="logo">djdangerous.com <span>Happy Holidays!</span></a>
-
-    <div class="nav-links">
-      <a href="#home">HOME</a>
-      <a href="#featured">FEATURED SONG</a>
-      <a href="#store">SHOP MUSIC</a>
-      <a href="#videos">VIDEOS</a>
-      <a href="#social">SOCIAL</a>
-      <a class="nav-store" href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">BANDCAMP STORE ↗</a>
-    </div>
-  </nav>
+<nav class="nav">
+<a class="logo" href="#home">djdangerous.com</a>
+<div class="nav-links">
+<a href="#home">HOME</a>
+<a href="#featured">FEATURED SONG</a>
+<a href="#store">SHOP MUSIC</a>
+<a href="#videos">VIDEOS</a>
+<a href="#social">SOCIAL</a>
+<a class="nav-store" href="https://djdangerous.bandcamp.com/" rel="noopener" target="_blank">BANDCAMP STORE ↗</a>
+</div>
+</nav>
 </header>
-
+<nav aria-label="DJ Dangerous music links" class="song-menu">
+<div class="song-menu-inner">
+<span class="song-menu-label">DJ DANGEROUS MUSIC</span>
+<details class="song-menu-details">
+<summary>1. STREAMING PLATFORMS <span aria-hidden="true">▾</span></summary>
+<div class="song-menu-panel">
+<div class="song-menu-panel-heading">
+<strong>LISTEN TO DJ DANGEROUS RAJ DESAI</strong>
+<a href="https://djdangerous.com/" rel="noopener noreferrer" target="_blank">OFFICIAL MUSIC WEBSITE ↗</a>
+</div>
+<div class="song-menu-grid">
+<a href="https://music.apple.com/us/artist/dj-dangerous-raj-desai/477691086" rel="noopener noreferrer" target="_blank">Apple Music</a>
+<a href="https://open.spotify.com/artist/5iGBqpEQ1pG4uHHOvh7j2y" rel="noopener noreferrer" target="_blank">Spotify</a>
+<a href="https://music.amazon.com/artists/B0062SGDSM/dj-dangerous-raj-desai" rel="noopener noreferrer" target="_blank">Amazon Music</a>
+<a href="https://tidal.com/artist/dj-dangerous-raj-desai/5118278" rel="noopener noreferrer" target="_blank">TIDAL</a>
+<a href="https://www.youtube.com/user/djdangerousmusic?sub_confirmation=1" rel="noopener noreferrer" target="_blank">YouTube</a>
+<a href="https://soundcloud.com/djdangerousmusic" rel="noopener noreferrer" target="_blank">SoundCloud</a>
+<a href="https://www.deezer.com/us/album/329012207" rel="noopener noreferrer" target="_blank">Deezer</a>
+<a href="https://www.pandora.com/artist/dj-dangerous-raj-desai/i-dont-want-to-fall-to-pieces-deeper-house-single/AL2pKz34Kc39m5m" rel="noopener noreferrer" target="_blank">Pandora</a>
+<a href="https://junodownload.com/products/dj-dangerous-all-alone-again-deeper-house/5631527-02/" rel="noopener noreferrer" target="_blank">Juno Download</a>
+<a href="https://djdangerous.bandcamp.com/" rel="noopener noreferrer" target="_blank">Bandcamp</a>
+<a href="https://www.shazam.com/artist/dj-dangerous-raj-desai/477691086" rel="noopener noreferrer" target="_blank">Shazam</a>
+</div>
+</div>
+</details>
+<details class="song-menu-details">
+<summary>2. DJ DANGEROUS TOP 50 <span aria-hidden="true">▾</span></summary>
+<div class="song-menu-panel">
+<div class="song-menu-panel-heading">
+<strong>TOP 50 TRACKS &amp; RELEASES</strong>
+<a href="https://djdangerous.bandcamp.com/" rel="noopener noreferrer" target="_blank">OPEN FULL BANDCAMP STORE ↗</a>
+</div>
+<div class="song-menu-grid song-menu-top50">
+<a href="https://djdangerous.bandcamp.com/track/this-is-the-last-time-you-lie-to-me" rel="noopener noreferrer" target="_blank">This Is The Last Time You Lie To Me</a>
+<a href="https://djdangerous.bandcamp.com/track/i-dont-want-to-hear-your-lies-anymore" rel="noopener noreferrer" target="_blank">I Don't Want To Hear Your Lies Anymore</a>
+<a href="https://djdangerous.bandcamp.com/track/just-dance" rel="noopener noreferrer" target="_blank">Just Dance</a>
+<a href="https://djdangerous.bandcamp.com/track/call-me-baby" rel="noopener noreferrer" target="_blank">Call Me Baby</a>
+<a href="https://djdangerous.bandcamp.com/track/this-is-the-end-of-the-world" rel="noopener noreferrer" target="_blank">This Is The End Of The World</a>
+<a href="https://djdangerous.bandcamp.com/track/beautiful-disaster-2" rel="noopener noreferrer" target="_blank">Beautiful Disaster</a>
+<a href="https://djdangerous.bandcamp.com/track/dj-dangerous-raj-desai-song" rel="noopener noreferrer" target="_blank">DJ Dangerous Raj Desai Song</a>
+<a href="https://djdangerous.bandcamp.com/track/no-ass-bitch-no-backstage-pass-house" rel="noopener noreferrer" target="_blank">No Ass Bitch No Backstage Pass (House)</a>
+<a href="https://djdangerous.bandcamp.com/track/no-ass-bitch-no-backstage-pass" rel="noopener noreferrer" target="_blank">No Ass Bitch No Backstage Pass</a>
+<a href="https://djdangerous.bandcamp.com/track/falling-through-the-noise" rel="noopener noreferrer" target="_blank">Falling Through The Noise</a>
+<a href="https://djdangerous.bandcamp.com/track/its-all-over" rel="noopener noreferrer" target="_blank">It's All Over</a>
+<a href="https://djdangerous.bandcamp.com/track/six-seven-6-7-6ix-7even-67" rel="noopener noreferrer" target="_blank">Six Seven (6 7) 6ix 7even (67)</a>
+<a href="https://djdangerous.bandcamp.com/track/shattered-echoes" rel="noopener noreferrer" target="_blank">Shattered Echoes</a>
+<a href="https://djdangerous.bandcamp.com/track/shadows-in-the-rain" rel="noopener noreferrer" target="_blank">Shadows In The Rain</a>
+<a href="https://djdangerous.bandcamp.com/track/feel-the-heartbeat-in-the-night" rel="noopener noreferrer" target="_blank">Feel The Heartbeat In The Night</a>
+<a href="https://djdangerous.bandcamp.com/track/shining-brightly" rel="noopener noreferrer" target="_blank">Shining Brightly</a>
+<a href="https://djdangerous.bandcamp.com/album/your-love-is-something-else-album" rel="noopener noreferrer" target="_blank">Your Love Is Something Else (Album)</a>
+<a href="https://djdangerous.bandcamp.com/track/listen-to-the-ocean" rel="noopener noreferrer" target="_blank">Listen To The Ocean</a>
+<a href="https://djdangerous.bandcamp.com/track/love-is-all-we-need" rel="noopener noreferrer" target="_blank">Love Is All We Need</a>
+<a href="https://djdangerous.bandcamp.com/track/crying-in-the-night" rel="noopener noreferrer" target="_blank">Crying In the Night</a>
+<a href="https://djdangerous.bandcamp.com/track/you" rel="noopener noreferrer" target="_blank">YOU</a>
+<a href="https://djdangerous.bandcamp.com/track/i-look-into-your-eyes-trance" rel="noopener noreferrer" target="_blank">I Look Into Your Eyes (Trance)</a>
+<a href="https://djdangerous.bandcamp.com/track/i-look-into-your-eyes-house" rel="noopener noreferrer" target="_blank">I Look Into Your Eyes (House)</a>
+<a href="https://djdangerous.bandcamp.com/track/i-look-into-your-eyes" rel="noopener noreferrer" target="_blank">I Look Into Your Eyes</a>
+<a href="https://djdangerous.bandcamp.com/track/i-cant-go-on-original" rel="noopener noreferrer" target="_blank">I Can’t Go On (Original)</a>
+<a href="https://djdangerous.bandcamp.com/track/from-the-tears-that-i-cry-rap-hiphop" rel="noopener noreferrer" target="_blank">From The Tears That I Cry (Rap HipHop)</a>
+<a href="https://djdangerous.bandcamp.com/track/from-the-tears-that-i-cry" rel="noopener noreferrer" target="_blank">From The Tears That I Cry</a>
+<a href="https://djdangerous.bandcamp.com/track/still-alone" rel="noopener noreferrer" target="_blank">Still Alone</a>
+<a href="https://djdangerous.bandcamp.com/track/run-away-deep-house" rel="noopener noreferrer" target="_blank">Run Away (Deep House)</a>
+<a href="https://djdangerous.bandcamp.com/track/i-can-feel-the-sin" rel="noopener noreferrer" target="_blank">I Can Feel The Sin</a>
+<a href="https://djdangerous.bandcamp.com/track/without-you-house-music-new-hits-dance-music-new-hits-vol-16" rel="noopener noreferrer" target="_blank">Without You, House Music New Hits Dance Music New Hits, Vol. 16</a>
+<a href="https://djdangerous.bandcamp.com/track/without-you-2023" rel="noopener noreferrer" target="_blank">Without You (2023)</a>
+<a href="https://djdangerous.bandcamp.com/track/all-alone-again-edm-house" rel="noopener noreferrer" target="_blank">All Alone Again (EDM House)</a>
+<a href="https://djdangerous.bandcamp.com/track/all-alone-again-acid-dance" rel="noopener noreferrer" target="_blank">All Alone Again (Acid Dance)</a>
+<a href="https://djdangerous.bandcamp.com/track/all-alone-again-acid-house" rel="noopener noreferrer" target="_blank">All Alone Again (Acid House)</a>
+<a href="https://djdangerous.bandcamp.com/track/all-alone-again-house" rel="noopener noreferrer" target="_blank">All Alone Again (HOUSE)</a>
+<a href="https://djdangerous.bandcamp.com/track/all-alone-again-deeper-house" rel="noopener noreferrer" target="_blank">All Alone Again (Deeper House)</a>
+<a href="https://djdangerous.bandcamp.com/track/misunderstood-within-edm-house" rel="noopener noreferrer" target="_blank">Misunderstood Within (EDM House)</a>
+<a href="https://djdangerous.bandcamp.com/track/id-like-to-talk-to-all-the-hoes-and-tell-them-to-shake-that-ass-rap-hiphop" rel="noopener noreferrer" target="_blank">I'd Like To Talk To All The Hoes And Tell Them To Shake That Ass (RAP / HIPHOP)</a>
+<a href="https://djdangerous.bandcamp.com/track/i-dont-want-to-fall-to-pieces-house" rel="noopener noreferrer" target="_blank">I Don't Want To Fall To Pieces (House)</a>
+<a href="https://djdangerous.bandcamp.com/track/i-dont-want-to-fall-to-pieces-deeper-house" rel="noopener noreferrer" target="_blank">I Don't Want To Fall To Pieces (Deeper House)</a>
+<a href="https://djdangerous.bandcamp.com/track/more-than-friends-im-not-your-friend" rel="noopener noreferrer" target="_blank">More Than Friends (I'm Not Your Friend)</a>
+<a href="https://djdangerous.bandcamp.com/track/so-you-want-to-be-with-me" rel="noopener noreferrer" target="_blank">So You Want To Be With Me</a>
+<a href="https://djdangerous.bandcamp.com/track/love-it-comes-again" rel="noopener noreferrer" target="_blank">Love It Comes Again</a>
+<a href="https://djdangerous.bandcamp.com/track/your-in-love-plucky-edm-house" rel="noopener noreferrer" target="_blank">Your In Love (Plucky EDM House)</a>
+<a href="https://djdangerous.bandcamp.com/track/your-in-love-deep-house-bass-dub" rel="noopener noreferrer" target="_blank">Your In Love (Deep House Bass Dub)</a>
+<a href="https://djdangerous.bandcamp.com/track/theres-no-more-love" rel="noopener noreferrer" target="_blank">There's No More Love</a>
+<a href="https://djdangerous.bandcamp.com/album/theremix-volume-1-the-dance-megamix-album" rel="noopener noreferrer" target="_blank">TheRemix Volume 1, The Dance Megamix Album</a>
+<a href="https://djdangerous.bandcamp.com/track/baby-im-wrong" rel="noopener noreferrer" target="_blank">Baby I'm Wrong</a>
+<a href="https://djdangerous.bandcamp.com/track/and-i-dont-know-house-dance" rel="noopener noreferrer" target="_blank">And I Don't Know (House Dance)</a>
+</div>
+</div>
+</details>
+</div>
+</nav>
 <main>
-
 <!-- HOME -->
-
 <section class="hero" id="home">
-  <div class="hero-video-bg" aria-hidden="true">
-    <iframe
-      src="https://www.youtube-nocookie.com/embed/y5HjEBPSDIE?autoplay=1&mute=1&controls=0&loop=1&playlist=y5HjEBPSDIE&playsinline=1&modestbranding=1&rel=0"
-      title="Alone On Christmas background video"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      tabindex="-1"></iframe>
-  </div>
-  <div class="hero-inner">
-    <div>
-      <div class="eyebrow">OFFICIAL DJ DANGEROUS MUSIC STORE</div>
-      <h1>DJ DANGEROUS<br><span>RAJ DESAI</span></h1>
-      <p>
-        Discover the music, albums, singles and club sounds of DJ Dangerous Raj Desai.
-        Shop the official Bandcamp catalog and watch the latest videos.
-      </p>
-
-      <div class="hero-buttons">
-        <a class="btn btn-blue" href="#store">SHOP THE MUSIC</a>
-        <a class="btn btn-gold" href="#featured">ALONE ON CHRISTMAS</a>
-      </div>
-    </div>
-
-    <div class="hero-art">
-      <div class="art-small">DJ DANGEROUS RAJ DESAI</div>
-      <strong>Alone<br>On<br>Christmas</strong>
-      <div class="art-bottom">Singles · Full Albums · New Years Mixes</div>
-    </div>
-  </div>
+<div aria-hidden="true" class="hero-video-bg">
+<iframe allow="autoplay; encrypted-media; picture-in-picture" src="https://www.youtube-nocookie.com/embed/y5HjEBPSDIE?autoplay=1&amp;mute=1&amp;controls=0&amp;loop=1&amp;playlist=y5HjEBPSDIE&amp;playsinline=1&amp;modestbranding=1&amp;rel=0" tabindex="-1" title="Alone On Christmas background video"></iframe>
+</div>
+<div class="hero-inner">
+<div>
+<div class="eyebrow">OFFICIAL DJ DANGEROUS MUSIC STORE</div>
+<h1>DJ DANGEROUS<br/><span>RAJ DESAI</span></h1>
+<p>Make this holiday season special with the new single from DJ Dangerous Raj Desai.</p>
+<div class="hero-buy">
+<a class="btn btn-green" href="https://djdangerous.bandcamp.com/" rel="noopener" target="_blank">BUY ALONE ON CHRISTMAS ↗</a>
+<div class="price">$3.99<small>Digital single</small></div>
+</div>
+<div class="hero-buttons">
+<a class="btn btn-gold" href="#featured">WATCH THE SONG</a>
+<a class="btn btn-blue" href="#store">EXPLORE ALL MUSIC</a>
+</div>
+</div>
+<div class="hero-art">
+<div class="art-small">FEATURED HOLIDAY SINGLE · 2026</div>
+<div class="album-buy-panel">
+<div class="album-buy-kicker">NEW RELEASE</div>
+<h2>ALONE ON<br/>CHRISTMAS</h2>
+<p>DJ Dangerous Raj Desai</p>
+<div class="album-buy-bottom">
+<div class="album-buy-price">$3.99 <small>Digital single</small></div>
+<a class="album-buy-button" href="https://djdangerous.bandcamp.com/" rel="noopener noreferrer" target="_blank">BUY NOW ↗</a>
+</div>
+</div>
+<div class="art-bottom">HOUSE · ELECTRONIC · CLUB</div>
+</div>
+</div>
 </section>
-
 <!-- FEATURED SONG -->
-
 <section class="featured" id="featured">
-  <div class="section-inner">
-    <div class="section-heading">
-      <small>NEW MUSIC · HOLIDAY FEATURE</small>
-      <h2>Featured Song</h2>
-      <p>Listen, watch and share the new Christmas song.</p>
-    </div>
-
-    <div class="song-card">
-
-      <div class="song-art">
-        <div class="snowflake">❄ ✦ ❄</div>
-        <strong>ALONE<br>ON<br>CHRISTMAS</strong>
-        <small>DJ DANGEROUS RAJ DESAI</small>
-      </div>
-
-      <div class="song-info">
-        <div class="eyebrow">FEATURED SONG · 2026</div>
-        <h2>ALONE ON <span>CHRISTMAS</span></h2>
-
-        <p>
+<div class="section-inner">
+<div class="section-heading">
+<small>NEW MUSIC · HOLIDAY FEATURE</small>
+<h2>Featured Song</h2>
+<p>Listen, watch and share the new Christmas song.</p>
+</div>
+<div class="song-card">
+<div class="song-art">
+<img alt="Alone On Christmas official YouTube video thumbnail" class="youtube-art-image" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/y5HjEBPSDIE/hqdefault.jpg';" src="https://img.youtube.com/vi/y5HjEBPSDIE/maxresdefault.jpg"/>
+<div class="snowflake">❄ ✦ ❄</div>
+<strong>ALONE<br/>ON<br/>CHRISTMAS</strong>
+<small>DJ DANGEROUS RAJ DESAI</small>
+</div>
+<div class="song-info">
+<div class="eyebrow">FEATURED SONG · 2026</div>
+<h2>ALONE ON <span>CHRISTMAS</span></h2>
+<p>
           The new Christmas song by DJ Dangerous Raj Desai.
           Listen on YouTube, share the song and explore the official music catalog.
         </p>
-
-        <div class="song-actions">
-          <a class="btn btn-blue"
-             href="https://www.youtube.com/watch?v=y5HjEBPSDIE"
-             target="_blank" rel="noopener">
+<div class="song-actions">
+<a class="btn btn-blue" href="https://www.youtube.com/watch?v=y5HjEBPSDIE" rel="noopener" target="_blank">
              ▶ WATCH THE SONG
           </a>
-
-          <a class="btn btn-gold"
-             href="https://djdangerous.bandcamp.com/"
-             target="_blank" rel="noopener">
+<a class="btn btn-gold" href="https://djdangerous.bandcamp.com/" rel="noopener" target="_blank">
              SHOP MUSIC
           </a>
-        </div>
-
-        <div class="social-area" id="social">
-          <h3>FOLLOW · WATCH · SHARE</h3>
-
-          <div class="social-buttons">
-            <a href="https://www.tiktok.com/@djdangerous.music/video/7722494068311215390" target="_blank" rel="noopener">TIKTOK 1 ↗</a>
-            <a href="https://www.tiktok.com/@djdangerous.music/video/7722659831114517790" target="_blank" rel="noopener">TIKTOK 2 ↗</a>
-            <a href="https://www.youtube.com/watch?v=y5HjEBPSDIE" target="_blank" rel="noopener">YOUTUBE ↗</a>
-            <a href="https://x.com/djdang3rousrajd/status/2135902317811786156" target="_blank" rel="noopener">X / TWITTER ↗</a>
-            <a href="https://www.instagram.com/djdangerousrajdesai/reel/DhSzd5ipbOq/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
+</div>
+<div class="social-area" id="social">
+<h3>FOLLOW · WATCH · SHARE</h3>
+<div class="social-buttons">
+<a href="https://www.tiktok.com/@djdangerous.music/video/7722494068311215390" rel="noopener" target="_blank">TIKTOK 1 ↗</a>
+<a href="https://www.tiktok.com/@djdangerous.music/video/7722659831114517790" rel="noopener" target="_blank">TIKTOK 2 ↗</a>
+<a href="https://www.youtube.com/watch?v=y5HjEBPSDIE" rel="noopener" target="_blank">YOUTUBE ↗</a>
+<a href="https://x.com/djdang3rousrajd/status/2135902317811786156" rel="noopener" target="_blank">X / TWITTER ↗</a>
+<a href="https://www.instagram.com/djdangerousrajdesai/reel/DhSzd5ipbOq/" rel="noopener" target="_blank">INSTAGRAM ↗</a>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
-
 <!-- MUSIC STORE -->
-
 <section class="store" id="store">
-  <div class="section-inner">
-    <div class="section-heading">
-      <small>OFFICIAL BANDCAMP CATALOG</small>
-      <h2>Shop DJ Dangerous Music</h2>
-      <p>Browse releases and visit Bandcamp to preview and purchase music.</p>
+<div class="section-inner">
+<div class="section-heading">
+<small>OFFICIAL BANDCAMP CATALOG</small>
+<h2>Shop DJ Dangerous Music</h2>
+<p>Explore the latest 50 releases from the official Bandcamp catalog, in the same order they appear on Bandcamp. Preview each release on Bandcamp before you buy. Checkout and digital music purchases are completed securely on Bandcamp.</p>
+</div>
+<div class="store-tools store-toolbar">
+  <label class="catalog-search" for="musicSearch">
+    <span>Find a song or album</span>
+    <div class="catalog-search-row">
+      <input class="search" id="musicSearch" placeholder="Search the 50-release catalog..." type="search" autocomplete="off"/>
+      <button class="clear-search" id="clearSearch" type="button" aria-label="Clear search">Clear</button>
     </div>
-
-    <div class="store-tools">
-      <input class="search" id="musicSearch" type="search"
-             placeholder="Search albums and songs...">
-      <a class="btn btn-blue" href="https://djdangerous.bandcamp.com/"
-         target="_blank" rel="noopener">VIEW FULL BANDCAMP STORE ↗</a>
+  </label>
+  <div class="catalog-controls">
+    <div class="catalog-filters" role="group" aria-label="Filter releases">
+      <button class="catalog-filter active" type="button" data-filter="all" aria-pressed="true">All 50</button>
+      <button class="catalog-filter" type="button" data-filter="album" aria-pressed="false">Albums</button>
+      <button class="catalog-filter" type="button" data-filter="single" aria-pressed="false">Singles</button>
+      <button class="catalog-filter" type="button" data-filter="saved" aria-pressed="false">♡ Saved <span id="savedCount">0</span></button>
     </div>
-
-    <div class="products" id="productGrid">
-
-      <article class="product">
-        <div class="product-art"><small>DJ DANGEROUS</small><strong>THIS IS THE<br>LAST TIME</strong></div>
-        <div class="product-info">
-          <small>NEW SINGLE</small>
-          <h3>This Is The Last Time You Lie To Me</h3>
-          <p>DJ Dangerous Raj Desai</p>
-          <a class="btn btn-gold" href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">VIEW / BUY ↗</a>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-art"><small>DJ DANGEROUS</small><strong>CALL ME<br>BABY</strong></div>
-        <div class="product-info">
-          <small>NEW RELEASE</small>
-          <h3>Call Me Baby</h3>
-          <p>DJ Dangerous Raj Desai</p>
-          <a class="btn btn-gold" href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">VIEW / BUY ↗</a>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-art"><small>DJ DANGEROUS</small><strong>END OF<br>THE WORLD</strong></div>
-        <div class="product-info">
-          <small>FEATURED RELEASE</small>
-          <h3>This Is The End Of The World</h3>
-          <p>DJ Dangerous Raj Desai</p>
-          <a class="btn btn-gold" href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">VIEW / BUY ↗</a>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-art"><small>DJ DANGEROUS</small><strong>BEAUTIFUL<br>DISASTER</strong></div>
-        <div class="product-info">
-          <small>CATALOG RELEASE</small>
-          <h3>Beautiful Disaster</h3>
-          <p>DJ Dangerous Raj Desai</p>
-          <a class="btn btn-gold" href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">VIEW / BUY ↗</a>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-art"><small>DJ DANGEROUS</small><strong>THE<br>SONG</strong></div>
-        <div class="product-info">
-          <small>CATALOG RELEASE</small>
-          <h3>DJ Dangerous Raj Desai Song</h3>
-          <p>DJ Dangerous Raj Desai</p>
-          <a class="btn btn-gold" href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">VIEW / BUY ↗</a>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-art"><small>HOUSE MUSIC</small><strong>NO ASS<br>NO PASS</strong></div>
-        <div class="product-info">
-          <small>HOUSE RELEASE</small>
-          <h3>No Ass Bitch No Backstage Pass (House)</h3>
-          <p>DJ Dangerous Raj Desai</p>
-          <a class="btn btn-gold" href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">VIEW / BUY ↗</a>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-art"><small>DJ DANGEROUS</small><strong>FALLING<br>THROUGH</strong></div>
-        <div class="product-info">
-          <small>CATALOG RELEASE</small>
-          <h3>Falling Through The Noise</h3>
-          <p>DJ Dangerous Raj Desai</p>
-          <a class="btn btn-gold" href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">VIEW / BUY ↗</a>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-art"><small>DJ DANGEROUS</small><strong>SHADOWS<br>IN RAIN</strong></div>
-        <div class="product-info">
-          <small>CATALOG RELEASE</small>
-          <h3>Shadows In The Rain</h3>
-          <p>DJ Dangerous Raj Desai</p>
-          <a class="btn btn-gold" href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">VIEW / BUY ↗</a>
-        </div>
-      </article>
-
-    </div>
+    <label class="catalog-sort">Sort
+      <select id="musicSort" aria-label="Sort releases">
+        <option value="featured">Bandcamp order</option>
+        <option value="az">Title A–Z</option>
+        <option value="za">Title Z–A</option>
+      </select>
+    </label>
+    <a class="btn btn-green" href="https://djdangerous.bandcamp.com/" rel="noopener noreferrer" target="_blank">OPEN BANDCAMP STORE ↗</a>
   </div>
+</div>
+<div class="catalog-status" id="catalogStatus" aria-live="polite">Showing all 50 releases · Newest first</div>
+<div class="catalog-empty" id="catalogEmpty" hidden>
+  <strong>No releases found.</strong>
+  <p>Try another title, clear your search, or switch the release filter.</p>
+  <button class="btn btn-green" id="resetCatalog" type="button">SHOW ALL MUSIC</button>
+</div>
+<div class="products" id="productGrid"><article class="product" data-release-number="01"><div class="product-art"><small> HOLIDAY CATALOG · 01 </small><strong>THIS IS THE LAST TIME YOU LIE TO ME</strong></div><div class="product-info"><small>BANDCAMP RELEASE #01</small><h3>This Is The Last Time You Lie To Me</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/this-is-the-last-time-you-lie-to-me" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="02"><div class="product-art"><small> HOLIDAY CATALOG · 02 </small><strong>I DON'T WANT TO HEAR YOUR LIES ANYMORE</strong></div><div class="product-info"><small>BANDCAMP RELEASE #02</small><h3>I Don't Want To Hear Your Lies Anymore</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/i-dont-want-to-hear-your-lies-anymore" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="03"><div class="product-art"><small> HOLIDAY CATALOG · 03 </small><strong>JUST DANCE</strong></div><div class="product-info"><small>BANDCAMP RELEASE #03</small><h3>Just Dance</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/just-dance" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="04"><div class="product-art"><small> HOLIDAY CATALOG · 04 </small><strong>CALL ME BABY</strong></div><div class="product-info"><small>BANDCAMP RELEASE #04</small><h3>Call Me Baby</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/call-me-baby" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="05"><div class="product-art"><small> HOLIDAY CATALOG · 05 </small><strong>THIS IS THE END OF THE WORLD</strong></div><div class="product-info"><small>BANDCAMP RELEASE #05</small><h3>This Is The End Of The World</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/this-is-the-end-of-the-world" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="06"><div class="product-art"><small> HOLIDAY CATALOG · 06 </small><strong>BEAUTIFUL DISASTER</strong></div><div class="product-info"><small>BANDCAMP RELEASE #06</small><h3>Beautiful Disaster</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/beautiful-disaster-2" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="07"><div class="product-art"><small> HOLIDAY CATALOG · 07 </small><strong>DJ DANGEROUS RAJ DESAI SONG</strong></div><div class="product-info"><small>BANDCAMP RELEASE #07</small><h3>DJ Dangerous Raj Desai Song</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/dj-dangerous-raj-desai-song" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="08"><div class="product-art"><small> HOLIDAY CATALOG · 08 </small><strong>NO ASS BITCH NO BACKSTAGE PASS (HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #08</small><h3>No Ass Bitch No Backstage Pass (House)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/no-ass-bitch-no-backstage-pass-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="09"><div class="product-art"><small> HOLIDAY CATALOG · 09 </small><strong>NO ASS BITCH NO BACKSTAGE PASS</strong></div><div class="product-info"><small>BANDCAMP RELEASE #09</small><h3>No Ass Bitch No Backstage Pass</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/no-ass-bitch-no-backstage-pass" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="10"><div class="product-art"><small> HOLIDAY CATALOG · 10 </small><strong>FALLING THROUGH THE NOISE</strong></div><div class="product-info"><small>BANDCAMP RELEASE #10</small><h3>Falling Through The Noise</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/falling-through-the-noise" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="11"><div class="product-art"><small> HOLIDAY CATALOG · 11 </small><strong>IT'S ALL OVER</strong></div><div class="product-info"><small>BANDCAMP RELEASE #11</small><h3>It's All Over</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/its-all-over" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="12"><div class="product-art"><small> HOLIDAY CATALOG · 12 </small><strong>SIX SEVEN (6 7) 6IX 7EVEN (67)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #12</small><h3>Six Seven (6 7) 6ix 7even (67)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/six-seven-6-7-6ix-7even-67" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="13"><div class="product-art"><small> HOLIDAY CATALOG · 13 </small><strong>SHATTERED ECHOES</strong></div><div class="product-info"><small>BANDCAMP RELEASE #13</small><h3>Shattered Echoes</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/shattered-echoes" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="14"><div class="product-art"><small> HOLIDAY CATALOG · 14 </small><strong>SHADOWS IN THE RAIN</strong></div><div class="product-info"><small>BANDCAMP RELEASE #14</small><h3>Shadows In The Rain</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/shadows-in-the-rain" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="15"><div class="product-art"><small> HOLIDAY CATALOG · 15 </small><strong>FEEL THE HEARTBEAT IN THE NIGHT</strong></div><div class="product-info"><small>BANDCAMP RELEASE #15</small><h3>Feel The Heartbeat In The Night</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/feel-the-heartbeat-in-the-night" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="16"><div class="product-art"><small> HOLIDAY CATALOG · 16 </small><strong>SHINING BRIGHTLY</strong></div><div class="product-info"><small>BANDCAMP RELEASE #16</small><h3>Shining Brightly</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/shining-brightly" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="17"><div class="product-art"><small> HOLIDAY CATALOG · 17 </small><strong>YOUR LOVE IS SOMETHING ELSE (ALBUM)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #17</small><h3>Your Love Is Something Else (Album)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/album/your-love-is-something-else-album" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="18"><div class="product-art"><small> HOLIDAY CATALOG · 18 </small><strong>LISTEN TO THE OCEAN</strong></div><div class="product-info"><small>BANDCAMP RELEASE #18</small><h3>Listen To The Ocean</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/listen-to-the-ocean" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="19"><div class="product-art"><small> HOLIDAY CATALOG · 19 </small><strong>LOVE IS ALL WE NEED</strong></div><div class="product-info"><small>BANDCAMP RELEASE #19</small><h3>Love Is All We Need</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/love-is-all-we-need" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="20"><div class="product-art"><small> HOLIDAY CATALOG · 20 </small><strong>CRYING IN THE NIGHT</strong></div><div class="product-info"><small>BANDCAMP RELEASE #20</small><h3>Crying In the Night</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/crying-in-the-night" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="21"><div class="product-art"><small> HOLIDAY CATALOG · 21 </small><strong>YOU</strong></div><div class="product-info"><small>BANDCAMP RELEASE #21</small><h3>YOU</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/you" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="22"><div class="product-art"><small> HOLIDAY CATALOG · 22 </small><strong>I LOOK INTO YOUR EYES (TRANCE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #22</small><h3>I Look Into Your Eyes (Trance)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/i-look-into-your-eyes-trance" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="23"><div class="product-art"><small> HOLIDAY CATALOG · 23 </small><strong>I LOOK INTO YOUR EYES (HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #23</small><h3>I Look Into Your Eyes (House)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/i-look-into-your-eyes-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="24"><div class="product-art"><small> HOLIDAY CATALOG · 24 </small><strong>I LOOK INTO YOUR EYES</strong></div><div class="product-info"><small>BANDCAMP RELEASE #24</small><h3>I Look Into Your Eyes</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/i-look-into-your-eyes" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="25"><div class="product-art"><small> HOLIDAY CATALOG · 25 </small><strong>I CAN’T GO ON (ORIGINAL)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #25</small><h3>I Can’t Go On (Original)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/i-cant-go-on-original" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="26"><div class="product-art"><small> HOLIDAY CATALOG · 26 </small><strong>FROM THE TEARS THAT I CRY (RAP HIPHOP)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #26</small><h3>From The Tears That I Cry (Rap HipHop)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/from-the-tears-that-i-cry-rap-hiphop" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="27"><div class="product-art"><small> HOLIDAY CATALOG · 27 </small><strong>FROM THE TEARS THAT I CRY</strong></div><div class="product-info"><small>BANDCAMP RELEASE #27</small><h3>From The Tears That I Cry</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/from-the-tears-that-i-cry" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="28"><div class="product-art"><small> HOLIDAY CATALOG · 28 </small><strong>STILL ALONE</strong></div><div class="product-info"><small>BANDCAMP RELEASE #28</small><h3>Still Alone</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/still-alone" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="29"><div class="product-art"><small> HOLIDAY CATALOG · 29 </small><strong>RUN AWAY (DEEP HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #29</small><h3>Run Away (Deep House)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/run-away-deep-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="30"><div class="product-art"><small> HOLIDAY CATALOG · 30 </small><strong>I CAN FEEL THE SIN</strong></div><div class="product-info"><small>BANDCAMP RELEASE #30</small><h3>I Can Feel The Sin</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/i-can-feel-the-sin" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="31"><div class="product-art"><small> HOLIDAY CATALOG · 31 </small><strong>WITHOUT YOU, HOUSE MUSIC NEW HITS DANCE MUSIC NEW HITS, VOL. 16</strong></div><div class="product-info"><small>BANDCAMP RELEASE #31</small><h3>Without You, House Music New Hits Dance Music New Hits, Vol. 16</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/without-you-house-music-new-hits-dance-music-new-hits-vol-16" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="32"><div class="product-art"><small> HOLIDAY CATALOG · 32 </small><strong>WITHOUT YOU (2023)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #32</small><h3>Without You (2023)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/without-you-2023" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="33"><div class="product-art"><small> HOLIDAY CATALOG · 33 </small><strong>ALL ALONE AGAIN (EDM HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #33</small><h3>All Alone Again (EDM House)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/all-alone-again-edm-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="34"><div class="product-art"><small> HOLIDAY CATALOG · 34 </small><strong>ALL ALONE AGAIN (ACID DANCE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #34</small><h3>All Alone Again (Acid Dance)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/all-alone-again-acid-dance" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="35"><div class="product-art"><small> HOLIDAY CATALOG · 35 </small><strong>ALL ALONE AGAIN (ACID HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #35</small><h3>All Alone Again (Acid House)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/all-alone-again-acid-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="36"><div class="product-art"><small> HOLIDAY CATALOG · 36 </small><strong>ALL ALONE AGAIN (HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #36</small><h3>All Alone Again (HOUSE)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/all-alone-again-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="37"><div class="product-art"><small> HOLIDAY CATALOG · 37 </small><strong>ALL ALONE AGAIN (DEEPER HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #37</small><h3>All Alone Again (Deeper House)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/all-alone-again-deeper-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="38"><div class="product-art"><small> HOLIDAY CATALOG · 38 </small><strong>MISUNDERSTOOD WITHIN (EDM HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #38</small><h3>Misunderstood Within (EDM House)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/misunderstood-within-edm-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="39"><div class="product-art"><small> HOLIDAY CATALOG · 39 </small><strong>I'D LIKE TO TALK TO ALL THE HOES AND TELL THEM TO SHAKE THAT ASS (RAP / HIPHOP)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #39</small><h3>I'd Like To Talk To All The Hoes And Tell Them To Shake That Ass (RAP / HIPHOP)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/id-like-to-talk-to-all-the-hoes-and-tell-them-to-shake-that-ass-rap-hiphop" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="40"><div class="product-art"><small> HOLIDAY CATALOG · 40 </small><strong>I DON'T WANT TO FALL TO PIECES (HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #40</small><h3>I Don't Want To Fall To Pieces (House)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/i-dont-want-to-fall-to-pieces-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="41"><div class="product-art"><small> HOLIDAY CATALOG · 41 </small><strong>I DON'T WANT TO FALL TO PIECES (DEEPER HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #41</small><h3>I Don't Want To Fall To Pieces (Deeper House)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/i-dont-want-to-fall-to-pieces-deeper-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="42"><div class="product-art"><small> HOLIDAY CATALOG · 42 </small><strong>MORE THAN FRIENDS (I'M NOT YOUR FRIEND)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #42</small><h3>More Than Friends (I'm Not Your Friend)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/more-than-friends-im-not-your-friend" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="43"><div class="product-art"><small> HOLIDAY CATALOG · 43 </small><strong>SO YOU WANT TO BE WITH ME</strong></div><div class="product-info"><small>BANDCAMP RELEASE #43</small><h3>So You Want To Be With Me</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/so-you-want-to-be-with-me" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="44"><div class="product-art"><small> HOLIDAY CATALOG · 44 </small><strong>LOVE IT COMES AGAIN</strong></div><div class="product-info"><small>BANDCAMP RELEASE #44</small><h3>Love It Comes Again</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/love-it-comes-again" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="45"><div class="product-art"><small> HOLIDAY CATALOG · 45 </small><strong>YOUR IN LOVE (PLUCKY EDM HOUSE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #45</small><h3>Your In Love (Plucky EDM House)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/your-in-love-plucky-edm-house" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="46"><div class="product-art"><small> HOLIDAY CATALOG · 46 </small><strong>YOUR IN LOVE (DEEP HOUSE BASS DUB)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #46</small><h3>Your In Love (Deep House Bass Dub)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/your-in-love-deep-house-bass-dub" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="47"><div class="product-art"><small> HOLIDAY CATALOG · 47 </small><strong>THERE'S NO MORE LOVE</strong></div><div class="product-info"><small>BANDCAMP RELEASE #47</small><h3>There's No More Love</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/theres-no-more-love" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="48"><div class="product-art"><small> HOLIDAY CATALOG · 48 </small><strong>THEREMIX VOLUME 1, THE DANCE MEGAMIX ALBUM</strong></div><div class="product-info"><small>BANDCAMP RELEASE #48</small><h3>TheRemix Volume 1, The Dance Megamix Album</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/album/theremix-volume-1-the-dance-megamix-album" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="49"><div class="product-art"><small> HOLIDAY CATALOG · 49 </small><strong>BABY I'M WRONG</strong></div><div class="product-info"><small>BANDCAMP RELEASE #49</small><h3>Baby I'm Wrong</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/baby-im-wrong" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article><article class="product" data-release-number="50"><div class="product-art"><small> HOLIDAY CATALOG · 50 </small><strong>AND I DON'T KNOW (HOUSE DANCE)</strong></div><div class="product-info"><small>BANDCAMP RELEASE #50</small><h3>And I Don't Know (House Dance)</h3><p>DJ Dangerous Raj Desai</p><a class="btn btn-gold" href="https://djdangerous.bandcamp.com/track/and-i-dont-know-house-dance" rel="noopener noreferrer" target="_blank">VIEW / BUY ↗</a></div></article></div>
+</div>
 </section>
-
 <!-- VIDEOS -->
-
 <section class="videos" id="videos">
-  <div class="section-inner">
-    <div class="section-heading">
-      <small>WATCH · LISTEN · EXPERIENCE</small>
-      <h2>DJ Dangerous Videos</h2>
-      <p>Watch the featured music video or visit the official YouTube channel for more videos.</p>
-    </div>
-
-    <div class="video-grid">
-
-      <article class="video-card">
-        <div class="video-thumb" onclick="openVideo('y5HjEBPSDIE')" role="button" tabindex="0" aria-label="Play Alone On Christmas">
-          <img src="https://img.youtube.com/vi/y5HjEBPSDIE/hqdefault.jpg" alt="Alone On Christmas video thumbnail">
-          <span class="play-icon">▶</span>
-        </div>
-        <h3>Alone On Christmas</h3>
-        <p>New Christmas song · DJ Dangerous Raj Desai</p>
-      </article>
-
-      <article class="video-card">
-        <a href="https://www.youtube.com/djdangerousmusic" target="_blank" rel="noopener">
-          <div class="video-thumb">
-            <div class="play-icon">▶</div>
-          </div>
-        </a>
-        <h3>Official YouTube Channel</h3>
-        <p>Explore the DJ Dangerous music video collection.</p>
-      </article>
-
-      <article class="video-card">
-        <a href="https://www.youtube.com/djdangerousmusic" target="_blank" rel="noopener">
-          <div class="video-thumb">
-            <div class="play-icon">▶</div>
-          </div>
-        </a>
-        <h3>More Music & Videos</h3>
-        <p>Visit the official channel for the latest uploads.</p>
-      </article>
-
-    </div>
-
-    <div style="text-align:center;margin-top:30px">
-      <a class="btn btn-blue" href="https://www.youtube.com/djdangerousmusic"
-         target="_blank" rel="noopener">VISIT DJ DANGEROUS ON YOUTUBE ↗</a>
-    </div>
-  </div>
+<div class="section-inner">
+<div class="section-heading">
+<small>WATCH · LISTEN · EXPERIENCE</small>
+<h2>DJ Dangerous Videos</h2>
+<p>Watch the featured music video or visit the official YouTube channel for more videos.</p>
+</div>
+<div class="video-grid">
+<article class="video-card">
+<div aria-label="Play Alone On Christmas" class="video-thumb" onclick="openVideo('y5HjEBPSDIE')" role="button" tabindex="0">
+<img alt="Alone On Christmas video thumbnail" src="https://img.youtube.com/vi/y5HjEBPSDIE/hqdefault.jpg"/>
+<span class="play-icon">▶</span>
+</div>
+<h3>Alone On Christmas</h3>
+<p>New Christmas song · DJ Dangerous Raj Desai</p>
+</article>
+<article class="video-card">
+<a href="https://www.youtube.com/djdangerousmusic" rel="noopener" target="_blank">
+<div class="video-thumb">
+<img alt="Alone On Christmas video artwork" loading="lazy" src="https://img.youtube.com/vi/y5HjEBPSDIE/hqdefault.jpg"/>
+<div class="play-icon">▶</div>
+</div>
+</a>
+<h3>Official YouTube Channel</h3>
+<p>Explore the DJ Dangerous music video collection.</p>
+</article>
+<article class="video-card">
+<a href="https://www.youtube.com/djdangerousmusic" rel="noopener" target="_blank">
+<div class="video-thumb">
+<img alt="Alone On Christmas video artwork" loading="lazy" src="https://img.youtube.com/vi/y5HjEBPSDIE/hqdefault.jpg"/>
+<div class="play-icon">▶</div>
+</div>
+</a>
+<h3>More Music &amp; Videos</h3>
+<p>Visit the official channel for the latest uploads.</p>
+</article>
+</div>
+<div style="text-align:center;margin-top:30px">
+<a class="btn btn-blue" href="https://www.youtube.com/djdangerousmusic" rel="noopener" target="_blank">VISIT DJ DANGEROUS ON YOUTUBE ↗</a>
+</div>
+</div>
 </section>
-
 <!-- BANDCAMP -->
-
 <section class="bandcamp-banner">
-  <div class="section-inner">
-    <h2>Support Independent Music</h2>
-    <p>Explore the full DJ Dangerous Raj Desai catalog on Bandcamp.</p>
-    <a class="btn btn-gold" href="https://djdangerous.bandcamp.com/"
-       target="_blank" rel="noopener">SHOP THE OFFICIAL BANDCAMP STORE ↗</a>
-  </div>
+<div class="section-inner">
+<h2>Support Independent Music</h2>
+<p>Explore the full DJ Dangerous Raj Desai catalog on Bandcamp.</p>
+<a class="btn btn-gold" href="https://djdangerous.bandcamp.com/" rel="noopener" target="_blank">SHOP THE OFFICIAL BANDCAMP STORE ↗</a>
+</div>
 </section>
-
 <!-- ABOUT -->
-
 <section class="about">
-  <div class="section-inner">
-    <div class="section-heading">
-      <small>THE ARTIST</small>
-      <h2>DJ Dangerous Raj Desai</h2>
-    </div>
-
-    <p>
+<div class="section-inner">
+<div class="section-heading">
+<small>THE ARTIST</small>
+<h2>DJ Dangerous Raj Desai</h2>
+</div>
+<p>
       DJ Dangerous Raj Desai is an electronic music producer and DJ
       whose music spans House, Techno, Trance and Dubstep.
       Explore the catalog, discover new releases, watch videos
       and follow DJ Dangerous across social media.
     </p>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="logo">DJ <span>DANGEROUS</span></div>
-  <p>DJ Dangerous Raj Desai · DJ · Producer · Electronic Music</p>
-
-  <div class="footer-links">
-    <a href="https://djdangerous.bandcamp.com/" target="_blank" rel="noopener">BANDCAMP</a>
-    <a href="https://www.youtube.com/djdangerousmusic" target="_blank" rel="noopener">YOUTUBE</a>
-    <a href="https://www.instagram.com/djdangerousrajdesai/" target="_blank" rel="noopener">INSTAGRAM</a>
-    <a href="https://www.tiktok.com/@djdangerous.music" target="_blank" rel="noopener">TIKTOK</a>
-    <a href="https://x.com/djdang3rousrajd" target="_blank" rel="noopener">X / TWITTER</a>
-  </div>
-
-  <p>© 2026 DJ Dangerous Raj Desai. All rights reserved.</p>
-</footer>
-
-<!-- VIDEO LIGHTBOX -->
-
-<div class="lightbox" id="videoLightbox"
-     role="dialog" aria-modal="true" aria-label="Video player"
-     onclick="if(event.target === this) closeVideo()">
-
-  <div class="lightbox-content">
-    <button class="lightbox-close" onclick="closeVideo()" aria-label="Close video">×</button>
-    <div class="lightbox-video">
-      <iframe id="youtubePlayer"
-              src=""
-              title="DJ Dangerous video player"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen></iframe>
-    </div>
-  </div>
 </div>
-
+</section>
+</main>
+<footer>
+<div class="logo">DJ <span>DANGEROUS</span></div>
+<p>DJ Dangerous Raj Desai · DJ · Producer · Electronic Music</p>
+<div class="footer-links">
+<a href="https://djdangerous.bandcamp.com/" rel="noopener" target="_blank">BANDCAMP</a>
+<a href="https://www.youtube.com/djdangerousmusic" rel="noopener" target="_blank">YOUTUBE</a>
+<a href="https://www.instagram.com/djdangerousrajdesai/" rel="noopener" target="_blank">INSTAGRAM</a>
+<a href="https://www.tiktok.com/@djdangerous.music" rel="noopener" target="_blank">TIKTOK</a>
+<a href="https://x.com/djdang3rousrajd" rel="noopener" target="_blank">X / TWITTER</a>
+</div>
+<p>© 2026 DJ Dangerous Raj Desai. All rights reserved.</p>
+</footer>
+<!-- VIDEO LIGHTBOX -->
+<div aria-label="Video player" aria-modal="true" class="lightbox" id="videoLightbox" onclick="if(event.target === this) closeVideo()" role="dialog">
+<div class="lightbox-content">
+<button aria-label="Close video" class="lightbox-close" onclick="closeVideo()">×</button>
+<div class="lightbox-video">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" id="youtubePlayer" src="" title="DJ Dangerous video player"></iframe>
+</div>
+</div>
+</div>
 <script>
 /* VIDEO LIGHTBOX */
 
@@ -1011,19 +1172,98 @@ document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") closeVideo();
 });
 
-/* MUSIC STORE SEARCH */
-
+/* MUSIC STORE: SEARCH, FILTERS, SORTING & SAVED RELEASES */
 const musicSearch = document.getElementById("musicSearch");
-const products = document.querySelectorAll(".product");
+const productGrid = document.getElementById("productGrid");
+const products = Array.from(document.querySelectorAll(".product"));
+const catalogStatus = document.getElementById("catalogStatus");
+const catalogEmpty = document.getElementById("catalogEmpty");
+const musicSort = document.getElementById("musicSort");
+const catalogFilters = Array.from(document.querySelectorAll(".catalog-filter"));
+const savedStorageKey = "djDangerousSavedReleases";
+let activeFilter = "all";
+let savedReleases = new Set();
+try {
+  const stored = JSON.parse(localStorage.getItem(savedStorageKey) || "[]");
+  if (Array.isArray(stored)) savedReleases = new Set(stored);
+} catch (error) { savedReleases = new Set(); }
 
-musicSearch.addEventListener("input", function() {
-  const query = this.value.toLowerCase().trim();
-
-  products.forEach(function(product) {
-    const matches = product.textContent.toLowerCase().includes(query);
-    product.style.display = matches ? "" : "none";
+products.forEach(function(product) {
+  const buyLink = product.querySelector(".product-info a[href*='bandcamp.com']");
+  const isAlbum = !!(buyLink && buyLink.href.includes("/album/"));
+  const releaseUrl = buyLink ? buyLink.href : "";
+  const title = product.querySelector("h3")?.textContent.trim() || "DJ Dangerous release";
+  product.dataset.releaseType = isAlbum ? "album" : "single";
+  product.dataset.releaseTitle = title;
+  product.dataset.releaseUrl = releaseUrl;
+  const info = product.querySelector(".product-info");
+  const format = document.createElement("span");
+  format.className = "product-format" + (isAlbum ? " album" : "");
+  format.textContent = isAlbum ? "ALBUM" : "SINGLE";
+  const releaseLabel = info.querySelector("small");
+  if (releaseLabel) releaseLabel.insertAdjacentElement("afterend", format);
+  const originalBuy = buyLink;
+  if (originalBuy) originalBuy.textContent = "PREVIEW & BUY ON BANDCAMP ↗";
+  const actions = document.createElement("div");
+  actions.className = "product-actions";
+  const save = document.createElement("button");
+  save.type = "button";
+  save.className = "save-release";
+  save.dataset.saveUrl = releaseUrl;
+  save.setAttribute("aria-pressed", savedReleases.has(releaseUrl) ? "true" : "false");
+  save.textContent = savedReleases.has(releaseUrl) ? "♥ Saved for later" : "♡ Save for later";
+  save.addEventListener("click", function() {
+    if (savedReleases.has(releaseUrl)) savedReleases.delete(releaseUrl);
+    else savedReleases.add(releaseUrl);
+    try { localStorage.setItem(savedStorageKey, JSON.stringify(Array.from(savedReleases))); } catch (error) {}
+    updateSavedButtons();
+    renderCatalog();
   });
+  actions.appendChild(save);
+  if (originalBuy) actions.appendChild(originalBuy);
+  info.appendChild(actions);
 });
+
+function updateSavedButtons() {
+  document.querySelectorAll(".save-release").forEach(function(button) {
+    const isSaved = savedReleases.has(button.dataset.saveUrl);
+    button.setAttribute("aria-pressed", isSaved ? "true" : "false");
+    button.textContent = isSaved ? "♥ Saved for later" : "♡ Save for later";
+  });
+  const countNode = document.getElementById("savedCount");
+  if (countNode) countNode.textContent = String(savedReleases.size);
+}
+
+function renderCatalog() {
+  const query = musicSearch.value.toLowerCase().trim();
+  const sort = musicSort.value;
+  let visible = products.filter(function(product) {
+    const matchesText = product.textContent.toLowerCase().includes(query);
+    const matchesType = activeFilter === "all" || activeFilter === "saved" || product.dataset.releaseType === activeFilter;
+    const matchesSaved = activeFilter !== "saved" || savedReleases.has(product.dataset.releaseUrl);
+    return matchesText && matchesType && matchesSaved;
+  });
+  if (sort === "az") visible.sort((a,b) => a.dataset.releaseTitle.localeCompare(b.dataset.releaseTitle));
+  else if (sort === "za") visible.sort((a,b) => b.dataset.releaseTitle.localeCompare(a.dataset.releaseTitle));
+  else visible.sort((a,b) => Number(a.dataset.releaseNumber) - Number(b.dataset.releaseNumber));
+  products.forEach(product => { product.hidden = true; });
+  visible.forEach(product => { product.hidden = false; productGrid.appendChild(product); });
+  catalogEmpty.hidden = visible.length !== 0;
+  catalogStatus.textContent = "Showing " + visible.length + " of " + products.length + " releases" + (activeFilter === "saved" ? " · Saved for later" : activeFilter === "album" ? " · Albums" : activeFilter === "single" ? " · Singles" : "") + (sort === "featured" ? " · Bandcamp order" : sort === "az" ? " · A–Z" : " · Z–A");
+  catalogFilters.forEach(function(button) {
+    const active = button.dataset.filter === activeFilter;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+musicSearch.addEventListener("input", renderCatalog);
+musicSort.addEventListener("change", renderCatalog);
+document.getElementById("clearSearch").addEventListener("click", function() { musicSearch.value = ""; renderCatalog(); musicSearch.focus(); });
+document.getElementById("resetCatalog").addEventListener("click", function() { musicSearch.value = ""; activeFilter = "all"; musicSort.value = "featured"; renderCatalog(); });
+catalogFilters.forEach(function(button) { button.addEventListener("click", function() { activeFilter = button.dataset.filter; renderCatalog(); }); });
+updateSavedButtons();
+renderCatalog();
 
 /* KEYBOARD ACCESS FOR VIDEO THUMBNAILS */
 
@@ -1036,6 +1276,6 @@ document.querySelectorAll(".video-thumb[role='button']").forEach(function(item) 
   });
 });
 </script>
-
+<a class="back-to-top" href="#home" aria-label="Back to top">↑ BACK TO TOP</a>
 </body>
 </html>

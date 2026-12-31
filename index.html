@@ -1091,6 +1091,59 @@ footer { background:linear-gradient(110deg,#10122f,#27205e 55%,#064d61); border-
 .playlist-all-link { margin-top:15px; }
 @media(max-width:520px) { .playlist-track-panel{padding:15px}.playlist-track-button{grid-template-columns:25px 58px minmax(0,1fr);gap:8px;padding:8px}.playlist-track-thumb{width:58px}.playlist-track-title{font-size:12px}.playlist-track-count{font-size:10px} }
 
+
+/* Responsive Bandcamp single player — iOS Safari, Android and foldable screens */
+.bandcamp-player-wrap {
+  width: 100%;
+  max-width: 350px;
+  margin: 18px auto 10px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(0,0,0,.22);
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+.bandcamp-player-wrap iframe {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  min-width: 0;
+  height: 442px;
+  border: 0;
+  background: #fff;
+  flex: 0 1 350px;
+}
+.bandcamp-player-fallback {
+  margin: 8px auto 0;
+  text-align: center;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+.bandcamp-player-fallback a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .bandcamp-player-wrap {
+    width: 100%;
+    max-width: 350px;
+    margin: 16px auto 8px;
+    border-radius: 10px;
+  }
+  .bandcamp-player-wrap iframe {
+    width: 100%;
+    height: 442px;
+  }
+}
+@media (max-width: 360px) {
+  .bandcamp-player-wrap { width: 100%; }
+}
+
 </style>
 </head>
 <body>
@@ -1212,7 +1265,7 @@ footer { background:linear-gradient(110deg,#10122f,#27205e 55%,#064d61); border-
     <div class="playlist-player-frame">
       <iframe
         id="djDangerousPlaylistPlayer"
-        src="https://www.youtube-nocookie.com/embed?listType=playlist&amp;list=PLHEOV_ZCBQUY&amp;playsinline=1&amp;rel=0"
+        src="https://www.youtube.com/embed/videoseries?list=PLHEOV_ZCBQUY&amp;enablejsapi=1&amp;playsinline=1&amp;rel=0"
         title="DJ Dangerous Raj Desai New Year 2027 YouTube playlist"
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
@@ -1265,7 +1318,22 @@ footer { background:linear-gradient(110deg,#10122f,#27205e 55%,#064d61); border-
 <div class="album-buy-panel newyear-buy-panel">
 <div class="album-buy-kicker">✦ OUT NOW · NEW YEAR 2027 ✦</div>
 <h2>I CAN’T LIVE<br/>WITHOUT YOU</h2>
-<p><iframe style="border: 0; width: 350px; height: 442px;" src="https://bandcamp.com/EmbeddedPlayer/track=2975983098/size=large/bgcol=ffffff/linkcol=f171a2/tracklist=false/transparent=true/"><a href="https://djdangerous.bandcamp.com/track/i-cant-live-without-you">I Cant Live Without You by dj dangerous raj desai</a></iframe></p>
+<div class="bandcamp-player-wrap" aria-label="Bandcamp music player for I Can’t Live Without You">
+  <iframe
+    title="Listen to I Can’t Live Without You by DJ Dangerous Raj Desai on Bandcamp"
+    src="https://bandcamp.com/EmbeddedPlayer/track=2975983098/size=large/bgcol=ffffff/linkcol=f171a2/tracklist=false/transparent=true/"
+    style="border:0;width:100%;max-width:350px;height:442px;"
+    width="350"
+    height="442"
+    loading="eager"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    referrerpolicy="strict-origin-when-cross-origin"
+    seamless>
+    <a href="https://djdangerous.bandcamp.com/track/i-cant-live-without-you" target="_blank" rel="noopener noreferrer">I Can’t Live Without You by DJ Dangerous Raj Desai — listen on Bandcamp</a>
+  </iframe>
+</div>
+<p class="bandcamp-player-fallback"><a href="https://djdangerous.bandcamp.com/track/i-cant-live-without-you" target="_blank" rel="noopener noreferrer">Open this song directly on Bandcamp ↗</a></p>
+<p>A new song for a brand-new year. Watch the official music video and get the digital single on Bandcamp.</p>
 <div class="album-buy-bottom">
 <div class="album-buy-price">$3.99 <small>Digital single</small></div>
 <a class="album-buy-button" href="https://djdangerous.bandcamp.com/" rel="noopener noreferrer" target="_blank">SHOP BANDCAMP ↗</a>
@@ -1584,16 +1652,29 @@ document.querySelectorAll(".video-thumb[role='button']").forEach(function(item) 
 });
 
 
-/* YOUTUBE PLAYLIST TRACK SELECTOR — uses the existing playlist player and preserves playlist order */
+/* YOUTUBE PLAYLIST TRACK SELECTOR — robust API startup, preserving playlist order */
 (function() {
   const playlistId = "PLHEOV_ZCBQUY";
   const listNode = document.getElementById("playlistTrackList");
   const countNode = document.getElementById("playlistTrackCount");
-  if (!listNode || !countNode) return;
+  const iframe = document.getElementById("djDangerousPlaylistPlayer");
+  if (!listNode || !countNode || !iframe) return;
+
   let playlistPlayer = null;
   let trackIds = [];
   let activeIndex = -1;
+  let retryCount = 0;
+  let rendered = false;
   const titleCache = new Map();
+
+  function showMessage(message, countMessage) {
+    listNode.innerHTML = "";
+    const li = document.createElement("li");
+    li.className = "playlist-track-loading";
+    li.textContent = message;
+    listNode.appendChild(li);
+    countNode.textContent = countMessage || "Playlist status";
+  }
 
   function setCurrentTrack(index) {
     activeIndex = index;
@@ -1607,30 +1688,43 @@ document.querySelectorAll(".video-thumb[role='button']").forEach(function(item) 
 
   async function getTitle(videoId, index) {
     if (titleCache.has(videoId)) return titleCache.get(videoId);
-    let title = "Video " + String(index + 1).padStart(2, "0");
+    let title = "YouTube video " + String(index + 1).padStart(2, "0");
     try {
-      const response = await fetch("https://www.youtube.com/oembed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + videoId) + "&format=json");
+      const controller = new AbortController();
+      const timeout = setTimeout(function(){ controller.abort(); }, 5000);
+      const response = await fetch("https://www.youtube.com/oembed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + videoId) + "&format=json", {signal:controller.signal});
+      clearTimeout(timeout);
       if (response.ok) {
         const data = await response.json();
         if (data && data.title) title = data.title;
       }
-    } catch (error) { /* The selectable video entry still works if YouTube title lookup is blocked. */ }
+    } catch (error) { /* Keep a selectable numbered entry if title lookup is unavailable. */ }
     titleCache.set(videoId, title);
     return title;
   }
 
   async function renderTrackList() {
     if (!playlistPlayer || typeof playlistPlayer.getPlaylist !== "function") return;
-    const ids = playlistPlayer.getPlaylist() || [];
+    let ids = [];
+    try { ids = playlistPlayer.getPlaylist() || []; } catch (error) {}
     if (!ids.length) {
-      countNode.textContent = "Connecting to YouTube…";
-      setTimeout(renderTrackList, 900);
+      retryCount += 1;
+      if (retryCount < 18) {
+        countNode.textContent = "Connecting to YouTube…";
+        setTimeout(renderTrackList, 750);
+      } else {
+        showMessage("YouTube did not provide the playlist entries. You can still listen to the full playlist using the button below.", "Playlist list unavailable");
+      }
       return;
     }
+
+    retryCount = 0;
     trackIds = ids.slice();
+    rendered = true;
     countNode.textContent = trackIds.length + (trackIds.length === 1 ? " SONG" : " SONGS");
     listNode.innerHTML = "";
     const rows = [];
+
     trackIds.forEach(function(id, index) {
       const li = document.createElement("li");
       const button = document.createElement("button");
@@ -1644,7 +1738,8 @@ document.querySelectorAll(".video-thumb[role='button']").forEach(function(item) 
       thumb.className = "playlist-track-thumb";
       thumb.loading = "lazy";
       thumb.alt = "";
-      thumb.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg";
+      thumb.src = "https://i.ytimg.com/vi/" + encodeURIComponent(id) + "/mqdefault.jpg";
+      thumb.onerror = function(){ this.style.visibility = "hidden"; };
       const titleWrap = document.createElement("span");
       titleWrap.className = "playlist-track-title";
       titleWrap.textContent = "Loading song title…";
@@ -1662,36 +1757,77 @@ document.querySelectorAll(".video-thumb[role='button']").forEach(function(item) 
       listNode.appendChild(li);
       rows.push({id:id, titleNode:titleWrap, index:index});
     });
+
     await Promise.all(rows.map(async function(row) {
       const title = await getTitle(row.id, row.index);
-      row.titleNode.firstChild.textContent = title;
+      if (row.titleNode.firstChild) row.titleNode.firstChild.textContent = title;
     }));
-    const current = playlistPlayer.getPlaylistIndex();
-    if (Number.isInteger(current) && current >= 0) setCurrentTrack(current);
+    try {
+      const current = playlistPlayer.getPlaylistIndex();
+      if (Number.isInteger(current) && current >= 0) setCurrentTrack(current);
+    } catch (error) {}
   }
 
-  window.onYouTubeIframeAPIReady = function() {
-    const iframe = document.getElementById("djDangerousPlaylistPlayer");
-    if (!iframe || !window.YT || !window.YT.Player) return;
+  function initializePlayer() {
+    if (playlistPlayer || !window.YT || !window.YT.Player) return;
     playlistPlayer = new YT.Player(iframe, {
+      playerVars: {listType:"playlist", list:playlistId, playsinline:1, rel:0},
       events: {
-        onReady: function() { renderTrackList(); },
+        onReady: function() { retryCount = 0; renderTrackList(); },
         onStateChange: function(event) {
           if (event.data === YT.PlayerState.PLAYING) {
-            const current = playlistPlayer.getPlaylistIndex();
-            if (Number.isInteger(current) && current >= 0) setCurrentTrack(current);
+            try {
+              const current = playlistPlayer.getPlaylistIndex();
+              if (Number.isInteger(current) && current >= 0) setCurrentTrack(current);
+            } catch (error) {}
+          }
+          if (event.data === YT.PlayerState.ENDED) {
+            // YouTube's playlist player advances to the next item in its original order.
+            setTimeout(renderTrackList, 300);
           }
         },
-        onError: function() { countNode.textContent = "Playlist unavailable — open on YouTube"; }
+        onError: function(event) {
+          showMessage("YouTube could not load this playlist in the embedded player. Use the YouTube link below to listen.", "YouTube playback unavailable");
+        }
       }
     });
-  };
-  const apiScript = document.createElement("script");
-  apiScript.src = "https://www.youtube.com/iframe_api";
-  apiScript.async = true;
-  document.head.appendChild(apiScript);
-})();
+  }
 
+  function loadYouTubeAPI() {
+    if (window.YT && window.YT.Player) { initializePlayer(); return; }
+    const previousCallback = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function() {
+      if (typeof previousCallback === "function") {
+        try { previousCallback(); } catch (error) {}
+      }
+      initializePlayer();
+    };
+    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+      const apiScript = document.createElement("script");
+      apiScript.src = "https://www.youtube.com/iframe_api";
+      apiScript.async = true;
+      apiScript.onerror = function() {
+        showMessage("The YouTube player API could not be reached. Check your connection or open the playlist directly on YouTube.", "YouTube connection issue");
+      };
+      document.head.appendChild(apiScript);
+    }
+    // Covers the case where the API finished loading just before our callback was registered.
+    let apiChecks = 0;
+    const checkAPI = setInterval(function() {
+      apiChecks += 1;
+      if (window.YT && window.YT.Player) { clearInterval(checkAPI); initializePlayer(); }
+      else if (apiChecks >= 20) { clearInterval(checkAPI); if (!playlistPlayer) showMessage("The song list could not connect to YouTube. Open the full playlist below to listen.", "Playlist connection timed out"); }
+    }, 500);
+  }
+
+  // Do not leave fans staring at an indefinite loading label.
+  setTimeout(function() {
+    if (!rendered && !playlistPlayer) {
+      showMessage("Still waiting for YouTube. If the list does not appear, use the YouTube playlist link below.", "Taking longer than expected");
+    }
+  }, 12000);
+  loadYouTubeAPI();
+})();
 </script>
 <a class="back-to-top" href="#home" aria-label="Back to top">↑ BACK TO TOP</a>
 </body>
